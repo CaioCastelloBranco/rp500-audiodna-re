@@ -28,18 +28,30 @@ DigiTech pedals) uses these message IDs:
 | `0x2D` | `RECEIVE_PRESET_PARAMETERS` |
 | `0x39` | `MOVE_PRESET` |
 
-The RP500 firmware has a **message dispatch table at bank 7 `0x699E`** whose
-entries are `<id> <handler:16>`, and **all twelve gdigi IDs are in it**, each
-with a handler in the `0x6Axx` thunk range:
+The RP500 firmware has a **message dispatch table at bank 7 `0x698D`** walked by
+the C51 `?C?CCASE` helper (`0x17F9`): entries are
+`<handler_hi> <handler_lo> <id>`, 31 cases, with a `00 00` default marker whose
+handler is `0x6A99`. All twelve gdigi IDs are present:
 
 ```
-bank 7 0x699E:  11 6a7b | 18 6a80 | 19 6a85 | 1b 6a76 | 20 6a16 |
-               21 6a93 | 22 6a1b | 28 6a20 | 29 6a4e | 2a 6a53 |
-               2b 6a58 | 2c 6a5d | 2d 6a62 | 39 6a67 | 3a 6a0c |
-               40 6a11 | 41 6a93 | 51 6a8a | 55 6a2a | 71 6a49 | 72 6a3a
+bank 7 0x698D (gdigi ids):
+  18 -> 6A7B   19 -> 6A80   1B -> 6A85   21 -> 6A16   22 -> 6A93
+  28 -> 6A1B   29 -> 6A20   2A -> 6A4E   2B -> 6A53   2C -> 6A58
+  2D -> 6A5D   39 -> 6A62
 ```
 
-**12 of 12.** Checked by `audit_claims.py` §12c.
+**12 of 12.** The full 31-case table and the `?C?CCASE` proof are in
+`05_evidence/2026-12-01_rp500_dispatch_correction.md`. `0x22` maps to the inline
+`0xFF` stub (`0x6A93`); that is what the table says and it is flagged as
+unresolved rather than assumed meaningful.
+
+### 1.1 Built-in preset records
+
+The firmware carries **40 records of 987 (`0x3DB`) bytes** at bank 0 `0x2CE7`
+(v12/v14 `0x2B67`): `name[10]`, `00 00`, a `u16` tag, 147 ×
+`{u8 type, u8 id, u32 BE value}` stream records, and a 91-byte fast-table block.
+The names run from `RECTO` to `JUMP PNL`. Full layout and evidence:
+`05_evidence/2026-12-01_rp500_presets.md`.
 
 ## 2. How gdigi saves a preset
 
@@ -93,10 +105,15 @@ gdigi writes that straight to a backup file (`create_backup_file`).
 | `PRESETS_FACTORY2` | 5 | a second factory set |
 | `PRESETS_EXTERNAL` | 6 | **external** storage |
 
-And the firmware **branches on the bank code**: in the `MOVE_PRESET` handler
-(bank 7 `0xABD2`) the bank is compared with `1`; the USER path sets
-`R7 = 0x3B` and calls the routine at `0xD8AD`, while every other bank takes
-`R7 = 3` (the media-card back-end):
+The firmware reads the **4-byte header** in the `MOVE_PRESET` handler
+(bank 7 `0x8BCD`, reached from `0x39 -> 0x6A62`): it requires the bank byte to
+be `1` or `4` (`XRL A,#1` at `0x8BFA`) and then calls `0xB8DA` with the buffer
+at `0xFB7A` to perform the move.
+
+The `0xABD2` handler with the `R7 = 0x3B -> 0x0B4B -> 0xD8AD` branch is
+message **`0x3A`**, not `0x39`; it is a different operation, and `0xD8AD` is a
+DSP-mailbox emitter, not the store (see `rp500_storage.md`). For completeness,
+that branch is:
 
 ```
 AC03  MOV  A,@R1
@@ -127,7 +144,7 @@ each non-empty entry points at a descriptor that is read with `MOVC` from
 |---|---|---|
 | Transport for a user IR | "the GSP's Jcabinet protocol (`0x7A`/`0x73`, Super7, checksum)" | **the RP500's own preset protocol**: `RECEIVE_PRESET_PARAMETERS` (0x2D) to fill the edit buffer, then `MOVE_PRESET` (0x39) to commit it to a slot — framing now known exactly, and **no Super7, no checksum, no new protocol class** |
 | Who else can talk to it | — | **gdigi already can** — a working, shipping client for the same service |
-| Where the slots live | "a flash slot beside the presets" | still open, but the search is now confined to the `MOVE_PRESET` USER branch (bank 7 `0xABD2` → `LCALL 0B4B` → `0xD8AD`) and the `ERASE `/`FLERR `/`BUSY ` strings in bank 7 |
+| Where the slots live | "a flash slot beside the presets" | still open. The earlier trail `0xABD2 → 0x0B4B → 0xD8AD` is the **`0x3A`** handler, and `0xD8AD` is a DSP emitter. The true MOVE path is `0x39 → 0x8BCD → 0xB8DA`; the physical store is still unidentified (`ERASE `/`FLERR `/`BUSY ` remain the leads). |
 
 ## 5. A correction to S2
 
@@ -141,19 +158,17 @@ Combined with gdigi's `PRESETS_MEDIA_CARD` (3) and `PRESETS_EXTERNAL` (6)
 banks, the platform clearly has **more than one persistent back-end**, and the
 RP500's user bank is one of them. The honest statement is therefore:
 
-> The RP500 has **no MOVX-visible store**, but that does not rule out a
-> serial one. The platform has at least three kinds of preset back-end
-> (system, user, media-card/external) and the device implements at least two
-> of them.
+> The RP500's store is **U26, a 2 MB SST29AL016**; the 1 MB update map leaves
+> 1 MB spare, and the application carries a full SST driver
+> (`2026-12-01_rp500_flash.md`). The serial-EEPROM hypothesis is withdrawn.
 
-So the user-preset store is most likely an **external serial flash/EEPROM**
-driven from bank 7 — not XRAM, and not the AudioDNA2 as S2 first suggested.
-That is a **revision**, not a confirmation, and it is the one place where the
-gdigi evidence overrules my earlier deduction.
+The `ERASE `/`FLERR `/`BUSY ` strings belong to the SST driver, not to a
+bit-banged bus. What remains open is the exact preset range/record size and the
+indirect call edge from `0xB8DA` to the SST driver.
 
 ## 6. Next step
 
 Locate the serial driver in bank 7 — the routine behind `ERASE ` / `FLERR ` —
-and read the USER-bank branch of `MOVE_PRESET` to find the physical device and
-its address layout. With the framing now known, that is a bounded search, and
-it is still purely static.
+and follow the true MOVE path (`0x39 -> 0x8BCD -> 0xB8DA`) plus the separate
+`0x3A -> 0xABD2` path to find the physical device and its address layout. With
+the framing now known, that is a bounded search, and it is still purely static.

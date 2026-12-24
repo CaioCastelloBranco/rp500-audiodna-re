@@ -128,7 +128,12 @@ def write_index():
 
 def cut(force=False):
     os.makedirs(VERS, exist_ok=True)
-    if not os.path.isdir(os.path.join(ROOT, ".git")):
+    # A git worktree has a .git *file* (a gitdir pointer), not a directory.
+    try:
+        inside = git("rev-parse", "--is-inside-work-tree").strip() == "true"
+    except RuntimeError:
+        inside = False
+    if not inside:
         print("FAIL: not a git repository: %s" % ROOT)
         return 2
     if not tree_clean() and not force:

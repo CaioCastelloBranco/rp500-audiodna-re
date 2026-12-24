@@ -1,0 +1,1195 @@
+bank	offset	offset_hex	name	aliases	description	goodness
+0	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+0	4182	1056	?C?FPADD	?C?FPADD517	float addition	ReferencedGoodSym
+0	4423	1147	?C?FPMUL		float multiply	ReferencedGoodSym
+0	4688	1250	?C?FPDIV		float division	ReferencedGoodSym
+0	4845	12ED	?C?FPCMP3		float compare	GoodSym
+0	4847	12EF	?C?FPCMP		float compare	GoodSym
+0	4954	135A	?C?FPNEG		float negation	GoodSym
+0	4971	136B	?C?FCASTL			ReferencedGoodSym
+0	4976	1370	?C?FCASTI			GoodSym
+0	4981	1375	?C?FCASTC			ReferencedGoodSym
+0	5033	13A9	?C?CASTF			ReferencedGoodSym
+0	5088	13E0	?C?FPGETOPN2			ReferencedGoodSym
+0	5111	13F7	?C?FPRESULT			ReferencedGoodSym
+0	5131	140B	?C?FPRESULT2			ReferencedGoodSym
+0	5141	1415	?C?FPNANRESULT			ReferencedGoodSym
+0	5148	141C	?C?FPUNDERFLOW			ReferencedGoodSym
+0	5151	141F	?C?FPOVERFLOW			ReferencedGoodSym
+0	5162	142A	?C?FP2SERIES			ReferencedGoodSym
+0	5177	1439	?C?FPSERIES			GoodSym
+0	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+0	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+0	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+0	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+0	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+0	5379	1503	?C?UIDIV		unsigned int (16-bit) division	ReferencedGoodSym
+0	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+0	5518	158E	?C?IILDX			ReferencedGoodSym
+0	5540	15A4	?C?ILDIX			GoodSym
+0	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+0	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+0	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+0	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+0	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+0	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+0	5932	172C	?C?ULDIV		unsigned long (32-bit) division	ReferencedGoodSym
+0	6078	17BE	?C?LNEG		long (32-bit) negation	ReferencedGoodSym
+0	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+0	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+0	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+0	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+0	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+0	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+0	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+0	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	ReferencedGoodSym
+0	6259	1873	?C?LLDCODE		long (32-bit) load from code space	ReferencedGoodSym
+0	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+0	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	ReferencedGoodSym
+0	6304	18A0	?C?LLDIXDATA1			GoodSym
+0	6306	18A2	?C?LLDIXDATA8			GoodSym
+0	6313	18A9	?C?LLDIXDATA			GoodSym
+0	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	ReferencedGoodSym
+0	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	ReferencedGoodSym
+0	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+0	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+0	6455	1937	?C?OFFXADD			GoodSym
+0	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+0	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+0	6547	1993	?C?CCASE			GoodSym
+0	6585	19B9	?C?ICASE			GoodSym
+0	6630	19E6	?C?ICALL			GoodSym
+0	6634	19EA	?C?ICALL2			GoodSym
+0	6824	1AA8	?C?COPYAMD			GoodSym
+0	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	ReferencedGoodSym
+0	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	ReferencedGoodSym
+0	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	ReferencedGoodSym
+0	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	ReferencedGoodSym
+0	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	ReferencedGoodSym
+0	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	ReferencedGoodSym
+0	6925	1B0D	?C?PLDCODE		general pointer load from code space	ReferencedGoodSym
+0	9019	233B	_COS			GoodSym
+0	9041	2351	_SIN			GoodSym
+0	9091	2383	_TAN			GoodSym
+0	10019	2723	_SQRT			GoodSym
+0	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+1	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+1	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+1	4423	1147	?C?FPMUL		float multiply	GoodSym
+1	4688	1250	?C?FPDIV		float division	GoodSym
+1	4845	12ED	?C?FPCMP3		float compare	GoodSym
+1	4847	12EF	?C?FPCMP		float compare	GoodSym
+1	4954	135A	?C?FPNEG		float negation	GoodSym
+1	4971	136B	?C?FCASTL			GoodSym
+1	4976	1370	?C?FCASTI			GoodSym
+1	4981	1375	?C?FCASTC			GoodSym
+1	5033	13A9	?C?CASTF			GoodSym
+1	5088	13E0	?C?FPGETOPN2			GoodSym
+1	5111	13F7	?C?FPRESULT			GoodSym
+1	5131	140B	?C?FPRESULT2			GoodSym
+1	5141	1415	?C?FPNANRESULT			GoodSym
+1	5148	141C	?C?FPUNDERFLOW			GoodSym
+1	5151	141F	?C?FPOVERFLOW			GoodSym
+1	5162	142A	?C?FP2SERIES			GoodSym
+1	5177	1439	?C?FPSERIES			GoodSym
+1	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+1	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+1	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+1	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+1	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+1	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+1	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+1	5518	158E	?C?IILDX			GoodSym
+1	5540	15A4	?C?ILDIX			GoodSym
+1	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+1	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+1	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+1	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+1	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+1	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+1	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+1	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+1	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+1	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+1	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+1	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+1	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+1	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+1	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+1	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+1	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+1	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+1	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+1	6304	18A0	?C?LLDIXDATA1			GoodSym
+1	6306	18A2	?C?LLDIXDATA8			GoodSym
+1	6313	18A9	?C?LLDIXDATA			GoodSym
+1	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+1	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+1	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+1	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+1	6455	1937	?C?OFFXADD			GoodSym
+1	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+1	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+1	6547	1993	?C?CCASE			GoodSym
+1	6585	19B9	?C?ICASE			GoodSym
+1	6630	19E6	?C?ICALL			GoodSym
+1	6634	19EA	?C?ICALL2			GoodSym
+1	6824	1AA8	?C?COPYAMD			GoodSym
+1	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+1	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+1	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+1	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+1	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+1	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+1	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+1	9019	233B	_COS			GoodSym
+1	9041	2351	_SIN			GoodSym
+1	9091	2383	_TAN			GoodSym
+1	10019	2723	_SQRT			GoodSym
+1	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+1	59688	E928	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+2	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+2	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+2	4423	1147	?C?FPMUL		float multiply	GoodSym
+2	4688	1250	?C?FPDIV		float division	GoodSym
+2	4845	12ED	?C?FPCMP3		float compare	GoodSym
+2	4847	12EF	?C?FPCMP		float compare	GoodSym
+2	4954	135A	?C?FPNEG		float negation	GoodSym
+2	4971	136B	?C?FCASTL			GoodSym
+2	4976	1370	?C?FCASTI			GoodSym
+2	4981	1375	?C?FCASTC			GoodSym
+2	5033	13A9	?C?CASTF			GoodSym
+2	5088	13E0	?C?FPGETOPN2			GoodSym
+2	5111	13F7	?C?FPRESULT			GoodSym
+2	5131	140B	?C?FPRESULT2			GoodSym
+2	5141	1415	?C?FPNANRESULT			GoodSym
+2	5148	141C	?C?FPUNDERFLOW			GoodSym
+2	5151	141F	?C?FPOVERFLOW			GoodSym
+2	5162	142A	?C?FP2SERIES			GoodSym
+2	5177	1439	?C?FPSERIES			GoodSym
+2	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+2	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+2	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+2	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+2	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+2	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+2	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+2	5518	158E	?C?IILDX			GoodSym
+2	5540	15A4	?C?ILDIX			GoodSym
+2	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+2	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+2	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+2	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+2	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+2	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+2	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+2	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+2	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+2	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+2	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+2	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+2	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+2	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+2	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+2	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+2	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+2	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+2	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+2	6304	18A0	?C?LLDIXDATA1			GoodSym
+2	6306	18A2	?C?LLDIXDATA8			GoodSym
+2	6313	18A9	?C?LLDIXDATA			GoodSym
+2	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+2	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+2	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+2	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+2	6455	1937	?C?OFFXADD			GoodSym
+2	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+2	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+2	6547	1993	?C?CCASE			GoodSym
+2	6585	19B9	?C?ICASE			GoodSym
+2	6630	19E6	?C?ICALL			GoodSym
+2	6634	19EA	?C?ICALL2			GoodSym
+2	6824	1AA8	?C?COPYAMD			GoodSym
+2	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+2	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+2	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+2	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+2	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+2	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+2	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+2	9019	233B	_COS			GoodSym
+2	9041	2351	_SIN			GoodSym
+2	9091	2383	_TAN			GoodSym
+2	10019	2723	_SQRT			GoodSym
+2	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+3	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+3	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+3	4423	1147	?C?FPMUL		float multiply	GoodSym
+3	4688	1250	?C?FPDIV		float division	GoodSym
+3	4845	12ED	?C?FPCMP3		float compare	GoodSym
+3	4847	12EF	?C?FPCMP		float compare	GoodSym
+3	4954	135A	?C?FPNEG		float negation	GoodSym
+3	4971	136B	?C?FCASTL			GoodSym
+3	4976	1370	?C?FCASTI			GoodSym
+3	4981	1375	?C?FCASTC			GoodSym
+3	5033	13A9	?C?CASTF			GoodSym
+3	5088	13E0	?C?FPGETOPN2			GoodSym
+3	5111	13F7	?C?FPRESULT			GoodSym
+3	5131	140B	?C?FPRESULT2			GoodSym
+3	5141	1415	?C?FPNANRESULT			GoodSym
+3	5148	141C	?C?FPUNDERFLOW			GoodSym
+3	5151	141F	?C?FPOVERFLOW			GoodSym
+3	5162	142A	?C?FP2SERIES			GoodSym
+3	5177	1439	?C?FPSERIES			GoodSym
+3	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+3	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+3	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+3	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+3	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+3	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+3	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+3	5518	158E	?C?IILDX			GoodSym
+3	5540	15A4	?C?ILDIX			GoodSym
+3	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+3	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+3	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+3	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+3	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+3	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+3	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+3	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+3	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+3	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+3	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+3	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+3	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+3	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+3	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+3	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+3	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+3	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+3	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+3	6304	18A0	?C?LLDIXDATA1			GoodSym
+3	6306	18A2	?C?LLDIXDATA8			GoodSym
+3	6313	18A9	?C?LLDIXDATA			GoodSym
+3	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+3	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+3	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+3	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+3	6455	1937	?C?OFFXADD			GoodSym
+3	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+3	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+3	6547	1993	?C?CCASE			GoodSym
+3	6585	19B9	?C?ICASE			GoodSym
+3	6630	19E6	?C?ICALL			GoodSym
+3	6634	19EA	?C?ICALL2			GoodSym
+3	6824	1AA8	?C?COPYAMD			GoodSym
+3	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+3	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+3	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+3	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+3	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+3	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+3	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+3	9019	233B	_COS			GoodSym
+3	9041	2351	_SIN			GoodSym
+3	9091	2383	_TAN			GoodSym
+3	10019	2723	_SQRT			GoodSym
+3	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+3	54611	D553	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+3	54636	D56C	?C?LLDXDATA0		long (32-bit) load from xdata into r3-r0	GoodSym
+4	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+4	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+4	4423	1147	?C?FPMUL		float multiply	GoodSym
+4	4688	1250	?C?FPDIV		float division	GoodSym
+4	4845	12ED	?C?FPCMP3		float compare	GoodSym
+4	4847	12EF	?C?FPCMP		float compare	GoodSym
+4	4954	135A	?C?FPNEG		float negation	GoodSym
+4	4971	136B	?C?FCASTL			GoodSym
+4	4976	1370	?C?FCASTI			GoodSym
+4	4981	1375	?C?FCASTC			GoodSym
+4	5033	13A9	?C?CASTF			GoodSym
+4	5088	13E0	?C?FPGETOPN2			GoodSym
+4	5111	13F7	?C?FPRESULT			GoodSym
+4	5131	140B	?C?FPRESULT2			GoodSym
+4	5141	1415	?C?FPNANRESULT			GoodSym
+4	5148	141C	?C?FPUNDERFLOW			GoodSym
+4	5151	141F	?C?FPOVERFLOW			GoodSym
+4	5162	142A	?C?FP2SERIES			GoodSym
+4	5177	1439	?C?FPSERIES			GoodSym
+4	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+4	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+4	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+4	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+4	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+4	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+4	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+4	5518	158E	?C?IILDX			GoodSym
+4	5540	15A4	?C?ILDIX			GoodSym
+4	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+4	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+4	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+4	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+4	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+4	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+4	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+4	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+4	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+4	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+4	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+4	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+4	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+4	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+4	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+4	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+4	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+4	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+4	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+4	6304	18A0	?C?LLDIXDATA1			GoodSym
+4	6306	18A2	?C?LLDIXDATA8			GoodSym
+4	6313	18A9	?C?LLDIXDATA			GoodSym
+4	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+4	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+4	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+4	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+4	6455	1937	?C?OFFXADD			GoodSym
+4	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+4	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+4	6547	1993	?C?CCASE			GoodSym
+4	6585	19B9	?C?ICASE			GoodSym
+4	6630	19E6	?C?ICALL			GoodSym
+4	6634	19EA	?C?ICALL2			GoodSym
+4	6824	1AA8	?C?COPYAMD			GoodSym
+4	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+4	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+4	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+4	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+4	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+4	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+4	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+4	9019	233B	_COS			GoodSym
+4	9041	2351	_SIN			GoodSym
+4	9091	2383	_TAN			GoodSym
+4	10019	2723	_SQRT			GoodSym
+4	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+5	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+5	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+5	4423	1147	?C?FPMUL		float multiply	GoodSym
+5	4688	1250	?C?FPDIV		float division	GoodSym
+5	4845	12ED	?C?FPCMP3		float compare	GoodSym
+5	4847	12EF	?C?FPCMP		float compare	GoodSym
+5	4954	135A	?C?FPNEG		float negation	GoodSym
+5	4971	136B	?C?FCASTL			GoodSym
+5	4976	1370	?C?FCASTI			GoodSym
+5	4981	1375	?C?FCASTC			GoodSym
+5	5033	13A9	?C?CASTF			GoodSym
+5	5088	13E0	?C?FPGETOPN2			GoodSym
+5	5111	13F7	?C?FPRESULT			GoodSym
+5	5131	140B	?C?FPRESULT2			GoodSym
+5	5141	1415	?C?FPNANRESULT			GoodSym
+5	5148	141C	?C?FPUNDERFLOW			GoodSym
+5	5151	141F	?C?FPOVERFLOW			GoodSym
+5	5162	142A	?C?FP2SERIES			GoodSym
+5	5177	1439	?C?FPSERIES			GoodSym
+5	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+5	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+5	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+5	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+5	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+5	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+5	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+5	5518	158E	?C?IILDX			GoodSym
+5	5540	15A4	?C?ILDIX			GoodSym
+5	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+5	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+5	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+5	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+5	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+5	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+5	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+5	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+5	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+5	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+5	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+5	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+5	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+5	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+5	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+5	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+5	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+5	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+5	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+5	6304	18A0	?C?LLDIXDATA1			GoodSym
+5	6306	18A2	?C?LLDIXDATA8			GoodSym
+5	6313	18A9	?C?LLDIXDATA			GoodSym
+5	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+5	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+5	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+5	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+5	6455	1937	?C?OFFXADD			GoodSym
+5	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+5	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+5	6547	1993	?C?CCASE			GoodSym
+5	6585	19B9	?C?ICASE			GoodSym
+5	6630	19E6	?C?ICALL			GoodSym
+5	6634	19EA	?C?ICALL2			GoodSym
+5	6824	1AA8	?C?COPYAMD			GoodSym
+5	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+5	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+5	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+5	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+5	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+5	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+5	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+5	9019	233B	_COS			GoodSym
+5	9041	2351	_SIN			GoodSym
+5	9091	2383	_TAN			GoodSym
+5	10019	2723	_SQRT			GoodSym
+5	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+6	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+6	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+6	4423	1147	?C?FPMUL		float multiply	GoodSym
+6	4688	1250	?C?FPDIV		float division	GoodSym
+6	4845	12ED	?C?FPCMP3		float compare	GoodSym
+6	4847	12EF	?C?FPCMP		float compare	GoodSym
+6	4954	135A	?C?FPNEG		float negation	GoodSym
+6	4971	136B	?C?FCASTL			GoodSym
+6	4976	1370	?C?FCASTI			GoodSym
+6	4981	1375	?C?FCASTC			GoodSym
+6	5033	13A9	?C?CASTF			GoodSym
+6	5088	13E0	?C?FPGETOPN2			GoodSym
+6	5111	13F7	?C?FPRESULT			GoodSym
+6	5131	140B	?C?FPRESULT2			GoodSym
+6	5141	1415	?C?FPNANRESULT			GoodSym
+6	5148	141C	?C?FPUNDERFLOW			GoodSym
+6	5151	141F	?C?FPOVERFLOW			GoodSym
+6	5162	142A	?C?FP2SERIES			GoodSym
+6	5177	1439	?C?FPSERIES			GoodSym
+6	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+6	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+6	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+6	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+6	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+6	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+6	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+6	5518	158E	?C?IILDX			GoodSym
+6	5540	15A4	?C?ILDIX			GoodSym
+6	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+6	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+6	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+6	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+6	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+6	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+6	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+6	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+6	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+6	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+6	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+6	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+6	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+6	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+6	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+6	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+6	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+6	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+6	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+6	6304	18A0	?C?LLDIXDATA1			GoodSym
+6	6306	18A2	?C?LLDIXDATA8			GoodSym
+6	6313	18A9	?C?LLDIXDATA			GoodSym
+6	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+6	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+6	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+6	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+6	6455	1937	?C?OFFXADD			GoodSym
+6	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+6	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+6	6547	1993	?C?CCASE			GoodSym
+6	6585	19B9	?C?ICASE			GoodSym
+6	6630	19E6	?C?ICALL			GoodSym
+6	6634	19EA	?C?ICALL2			GoodSym
+6	6824	1AA8	?C?COPYAMD			GoodSym
+6	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+6	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+6	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+6	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+6	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+6	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+6	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+6	9019	233B	_COS			GoodSym
+6	9041	2351	_SIN			GoodSym
+6	9091	2383	_TAN			GoodSym
+6	10019	2723	_SQRT			GoodSym
+6	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+7	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+7	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+7	4423	1147	?C?FPMUL		float multiply	GoodSym
+7	4688	1250	?C?FPDIV		float division	GoodSym
+7	4845	12ED	?C?FPCMP3		float compare	GoodSym
+7	4847	12EF	?C?FPCMP		float compare	GoodSym
+7	4954	135A	?C?FPNEG		float negation	GoodSym
+7	4971	136B	?C?FCASTL			GoodSym
+7	4976	1370	?C?FCASTI			GoodSym
+7	4981	1375	?C?FCASTC			GoodSym
+7	5033	13A9	?C?CASTF			GoodSym
+7	5088	13E0	?C?FPGETOPN2			GoodSym
+7	5111	13F7	?C?FPRESULT			GoodSym
+7	5131	140B	?C?FPRESULT2			GoodSym
+7	5141	1415	?C?FPNANRESULT			GoodSym
+7	5148	141C	?C?FPUNDERFLOW			GoodSym
+7	5151	141F	?C?FPOVERFLOW			GoodSym
+7	5162	142A	?C?FP2SERIES			GoodSym
+7	5177	1439	?C?FPSERIES			GoodSym
+7	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+7	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+7	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+7	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+7	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+7	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+7	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+7	5518	158E	?C?IILDX			GoodSym
+7	5540	15A4	?C?ILDIX			GoodSym
+7	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+7	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+7	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+7	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+7	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+7	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+7	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+7	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+7	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+7	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+7	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+7	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+7	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+7	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+7	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+7	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+7	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+7	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+7	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+7	6304	18A0	?C?LLDIXDATA1			GoodSym
+7	6306	18A2	?C?LLDIXDATA8			GoodSym
+7	6313	18A9	?C?LLDIXDATA			GoodSym
+7	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+7	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+7	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+7	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+7	6455	1937	?C?OFFXADD			GoodSym
+7	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+7	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+7	6547	1993	?C?CCASE			GoodSym
+7	6585	19B9	?C?ICASE			GoodSym
+7	6630	19E6	?C?ICALL			GoodSym
+7	6634	19EA	?C?ICALL2			GoodSym
+7	6824	1AA8	?C?COPYAMD			GoodSym
+7	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+7	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+7	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+7	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+7	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+7	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+7	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+7	9019	233B	_COS			GoodSym
+7	9041	2351	_SIN			GoodSym
+7	9091	2383	_TAN			GoodSym
+7	10019	2723	_SQRT			GoodSym
+7	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+8	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+8	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+8	4423	1147	?C?FPMUL		float multiply	GoodSym
+8	4688	1250	?C?FPDIV		float division	GoodSym
+8	4845	12ED	?C?FPCMP3		float compare	GoodSym
+8	4847	12EF	?C?FPCMP		float compare	GoodSym
+8	4954	135A	?C?FPNEG		float negation	GoodSym
+8	4971	136B	?C?FCASTL			GoodSym
+8	4976	1370	?C?FCASTI			GoodSym
+8	4981	1375	?C?FCASTC			GoodSym
+8	5033	13A9	?C?CASTF			GoodSym
+8	5088	13E0	?C?FPGETOPN2			GoodSym
+8	5111	13F7	?C?FPRESULT			GoodSym
+8	5131	140B	?C?FPRESULT2			GoodSym
+8	5141	1415	?C?FPNANRESULT			GoodSym
+8	5148	141C	?C?FPUNDERFLOW			GoodSym
+8	5151	141F	?C?FPOVERFLOW			GoodSym
+8	5162	142A	?C?FP2SERIES			GoodSym
+8	5177	1439	?C?FPSERIES			GoodSym
+8	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+8	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+8	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+8	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+8	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+8	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+8	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+8	5518	158E	?C?IILDX			GoodSym
+8	5540	15A4	?C?ILDIX			GoodSym
+8	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+8	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+8	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+8	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+8	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+8	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+8	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+8	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+8	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+8	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+8	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+8	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+8	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+8	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+8	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+8	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+8	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+8	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+8	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+8	6304	18A0	?C?LLDIXDATA1			GoodSym
+8	6306	18A2	?C?LLDIXDATA8			GoodSym
+8	6313	18A9	?C?LLDIXDATA			GoodSym
+8	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+8	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+8	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+8	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+8	6455	1937	?C?OFFXADD			GoodSym
+8	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+8	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+8	6547	1993	?C?CCASE			GoodSym
+8	6585	19B9	?C?ICASE			GoodSym
+8	6630	19E6	?C?ICALL			GoodSym
+8	6634	19EA	?C?ICALL2			GoodSym
+8	6824	1AA8	?C?COPYAMD			GoodSym
+8	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+8	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+8	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+8	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+8	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+8	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+8	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+8	9019	233B	_COS			GoodSym
+8	9041	2351	_SIN			GoodSym
+8	9091	2383	_TAN			GoodSym
+8	10019	2723	_SQRT			GoodSym
+8	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+9	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+9	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+9	4423	1147	?C?FPMUL		float multiply	GoodSym
+9	4688	1250	?C?FPDIV		float division	GoodSym
+9	4845	12ED	?C?FPCMP3		float compare	GoodSym
+9	4847	12EF	?C?FPCMP		float compare	GoodSym
+9	4954	135A	?C?FPNEG		float negation	GoodSym
+9	4971	136B	?C?FCASTL			GoodSym
+9	4976	1370	?C?FCASTI			GoodSym
+9	4981	1375	?C?FCASTC			GoodSym
+9	5033	13A9	?C?CASTF			GoodSym
+9	5088	13E0	?C?FPGETOPN2			GoodSym
+9	5111	13F7	?C?FPRESULT			GoodSym
+9	5131	140B	?C?FPRESULT2			GoodSym
+9	5141	1415	?C?FPNANRESULT			GoodSym
+9	5148	141C	?C?FPUNDERFLOW			GoodSym
+9	5151	141F	?C?FPOVERFLOW			GoodSym
+9	5162	142A	?C?FP2SERIES			GoodSym
+9	5177	1439	?C?FPSERIES			GoodSym
+9	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+9	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+9	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+9	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+9	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+9	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+9	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+9	5518	158E	?C?IILDX			GoodSym
+9	5540	15A4	?C?ILDIX			GoodSym
+9	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+9	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+9	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+9	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+9	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+9	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+9	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+9	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+9	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+9	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+9	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+9	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+9	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+9	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+9	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+9	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+9	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+9	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+9	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+9	6304	18A0	?C?LLDIXDATA1			GoodSym
+9	6306	18A2	?C?LLDIXDATA8			GoodSym
+9	6313	18A9	?C?LLDIXDATA			GoodSym
+9	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+9	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+9	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+9	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+9	6455	1937	?C?OFFXADD			GoodSym
+9	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+9	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+9	6547	1993	?C?CCASE			GoodSym
+9	6585	19B9	?C?ICASE			GoodSym
+9	6630	19E6	?C?ICALL			GoodSym
+9	6634	19EA	?C?ICALL2			GoodSym
+9	6824	1AA8	?C?COPYAMD			GoodSym
+9	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+9	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+9	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+9	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+9	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+9	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+9	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+9	9019	233B	_COS			GoodSym
+9	9041	2351	_SIN			GoodSym
+9	9091	2383	_TAN			GoodSym
+9	10019	2723	_SQRT			GoodSym
+9	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+10	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+10	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+10	4423	1147	?C?FPMUL		float multiply	GoodSym
+10	4688	1250	?C?FPDIV		float division	GoodSym
+10	4845	12ED	?C?FPCMP3		float compare	GoodSym
+10	4847	12EF	?C?FPCMP		float compare	GoodSym
+10	4954	135A	?C?FPNEG		float negation	GoodSym
+10	4971	136B	?C?FCASTL			GoodSym
+10	4976	1370	?C?FCASTI			GoodSym
+10	4981	1375	?C?FCASTC			GoodSym
+10	5033	13A9	?C?CASTF			GoodSym
+10	5088	13E0	?C?FPGETOPN2			GoodSym
+10	5111	13F7	?C?FPRESULT			GoodSym
+10	5131	140B	?C?FPRESULT2			GoodSym
+10	5141	1415	?C?FPNANRESULT			GoodSym
+10	5148	141C	?C?FPUNDERFLOW			GoodSym
+10	5151	141F	?C?FPOVERFLOW			GoodSym
+10	5162	142A	?C?FP2SERIES			GoodSym
+10	5177	1439	?C?FPSERIES			GoodSym
+10	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+10	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+10	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+10	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+10	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+10	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+10	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+10	5518	158E	?C?IILDX			GoodSym
+10	5540	15A4	?C?ILDIX			GoodSym
+10	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+10	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+10	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+10	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+10	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+10	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+10	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+10	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+10	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+10	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+10	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+10	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+10	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+10	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+10	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+10	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+10	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+10	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+10	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+10	6304	18A0	?C?LLDIXDATA1			GoodSym
+10	6306	18A2	?C?LLDIXDATA8			GoodSym
+10	6313	18A9	?C?LLDIXDATA			GoodSym
+10	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+10	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+10	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+10	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+10	6455	1937	?C?OFFXADD			GoodSym
+10	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+10	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+10	6547	1993	?C?CCASE			GoodSym
+10	6585	19B9	?C?ICASE			GoodSym
+10	6630	19E6	?C?ICALL			GoodSym
+10	6634	19EA	?C?ICALL2			GoodSym
+10	6824	1AA8	?C?COPYAMD			GoodSym
+10	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+10	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+10	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+10	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+10	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+10	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+10	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+10	9019	233B	_COS			GoodSym
+10	9041	2351	_SIN			GoodSym
+10	9091	2383	_TAN			GoodSym
+10	10019	2723	_SQRT			GoodSym
+10	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+11	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+11	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+11	4423	1147	?C?FPMUL		float multiply	GoodSym
+11	4688	1250	?C?FPDIV		float division	GoodSym
+11	4845	12ED	?C?FPCMP3		float compare	GoodSym
+11	4847	12EF	?C?FPCMP		float compare	GoodSym
+11	4954	135A	?C?FPNEG		float negation	GoodSym
+11	4971	136B	?C?FCASTL			GoodSym
+11	4976	1370	?C?FCASTI			GoodSym
+11	4981	1375	?C?FCASTC			GoodSym
+11	5033	13A9	?C?CASTF			GoodSym
+11	5088	13E0	?C?FPGETOPN2			GoodSym
+11	5111	13F7	?C?FPRESULT			GoodSym
+11	5131	140B	?C?FPRESULT2			GoodSym
+11	5141	1415	?C?FPNANRESULT			GoodSym
+11	5148	141C	?C?FPUNDERFLOW			GoodSym
+11	5151	141F	?C?FPOVERFLOW			GoodSym
+11	5162	142A	?C?FP2SERIES			GoodSym
+11	5177	1439	?C?FPSERIES			GoodSym
+11	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+11	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+11	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+11	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+11	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+11	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+11	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+11	5518	158E	?C?IILDX			GoodSym
+11	5540	15A4	?C?ILDIX			GoodSym
+11	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+11	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+11	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+11	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+11	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+11	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+11	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+11	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+11	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+11	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+11	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+11	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+11	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+11	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+11	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+11	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+11	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+11	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+11	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+11	6304	18A0	?C?LLDIXDATA1			GoodSym
+11	6306	18A2	?C?LLDIXDATA8			GoodSym
+11	6313	18A9	?C?LLDIXDATA			GoodSym
+11	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+11	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+11	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+11	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+11	6455	1937	?C?OFFXADD			GoodSym
+11	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+11	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+11	6547	1993	?C?CCASE			GoodSym
+11	6585	19B9	?C?ICASE			GoodSym
+11	6630	19E6	?C?ICALL			GoodSym
+11	6634	19EA	?C?ICALL2			GoodSym
+11	6824	1AA8	?C?COPYAMD			GoodSym
+11	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+11	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+11	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+11	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+11	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+11	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+11	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+11	9019	233B	_COS			GoodSym
+11	9041	2351	_SIN			GoodSym
+11	9091	2383	_TAN			GoodSym
+11	10019	2723	_SQRT			GoodSym
+11	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+12	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+12	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+12	4423	1147	?C?FPMUL		float multiply	GoodSym
+12	4688	1250	?C?FPDIV		float division	GoodSym
+12	4845	12ED	?C?FPCMP3		float compare	GoodSym
+12	4847	12EF	?C?FPCMP		float compare	GoodSym
+12	4954	135A	?C?FPNEG		float negation	GoodSym
+12	4971	136B	?C?FCASTL			GoodSym
+12	4976	1370	?C?FCASTI			GoodSym
+12	4981	1375	?C?FCASTC			GoodSym
+12	5033	13A9	?C?CASTF			GoodSym
+12	5088	13E0	?C?FPGETOPN2			GoodSym
+12	5111	13F7	?C?FPRESULT			GoodSym
+12	5131	140B	?C?FPRESULT2			GoodSym
+12	5141	1415	?C?FPNANRESULT			GoodSym
+12	5148	141C	?C?FPUNDERFLOW			GoodSym
+12	5151	141F	?C?FPOVERFLOW			GoodSym
+12	5162	142A	?C?FP2SERIES			GoodSym
+12	5177	1439	?C?FPSERIES			GoodSym
+12	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+12	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+12	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+12	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+12	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+12	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+12	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+12	5518	158E	?C?IILDX			GoodSym
+12	5540	15A4	?C?ILDIX			GoodSym
+12	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+12	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+12	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+12	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+12	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+12	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+12	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+12	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+12	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+12	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+12	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+12	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+12	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+12	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+12	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+12	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+12	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+12	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+12	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+12	6304	18A0	?C?LLDIXDATA1			GoodSym
+12	6306	18A2	?C?LLDIXDATA8			GoodSym
+12	6313	18A9	?C?LLDIXDATA			GoodSym
+12	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+12	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+12	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+12	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+12	6455	1937	?C?OFFXADD			GoodSym
+12	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+12	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+12	6547	1993	?C?CCASE			GoodSym
+12	6585	19B9	?C?ICASE			GoodSym
+12	6630	19E6	?C?ICALL			GoodSym
+12	6634	19EA	?C?ICALL2			GoodSym
+12	6824	1AA8	?C?COPYAMD			GoodSym
+12	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+12	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+12	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+12	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+12	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+12	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+12	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+12	9019	233B	_COS			GoodSym
+12	9041	2351	_SIN			GoodSym
+12	9091	2383	_TAN			GoodSym
+12	10019	2723	_SQRT			GoodSym
+12	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+13	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+13	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+13	4423	1147	?C?FPMUL		float multiply	GoodSym
+13	4688	1250	?C?FPDIV		float division	GoodSym
+13	4845	12ED	?C?FPCMP3		float compare	GoodSym
+13	4847	12EF	?C?FPCMP		float compare	GoodSym
+13	4954	135A	?C?FPNEG		float negation	GoodSym
+13	4971	136B	?C?FCASTL			GoodSym
+13	4976	1370	?C?FCASTI			GoodSym
+13	4981	1375	?C?FCASTC			GoodSym
+13	5033	13A9	?C?CASTF			GoodSym
+13	5088	13E0	?C?FPGETOPN2			GoodSym
+13	5111	13F7	?C?FPRESULT			GoodSym
+13	5131	140B	?C?FPRESULT2			GoodSym
+13	5141	1415	?C?FPNANRESULT			GoodSym
+13	5148	141C	?C?FPUNDERFLOW			GoodSym
+13	5151	141F	?C?FPOVERFLOW			GoodSym
+13	5162	142A	?C?FP2SERIES			GoodSym
+13	5177	1439	?C?FPSERIES			GoodSym
+13	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+13	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+13	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+13	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+13	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+13	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+13	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+13	5518	158E	?C?IILDX			GoodSym
+13	5540	15A4	?C?ILDIX			GoodSym
+13	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+13	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+13	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+13	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+13	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+13	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+13	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+13	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+13	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+13	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+13	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+13	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+13	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+13	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+13	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+13	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+13	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+13	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+13	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+13	6304	18A0	?C?LLDIXDATA1			GoodSym
+13	6306	18A2	?C?LLDIXDATA8			GoodSym
+13	6313	18A9	?C?LLDIXDATA			GoodSym
+13	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+13	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+13	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+13	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+13	6455	1937	?C?OFFXADD			GoodSym
+13	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+13	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+13	6547	1993	?C?CCASE			GoodSym
+13	6585	19B9	?C?ICASE			GoodSym
+13	6630	19E6	?C?ICALL			GoodSym
+13	6634	19EA	?C?ICALL2			GoodSym
+13	6824	1AA8	?C?COPYAMD			GoodSym
+13	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+13	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+13	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+13	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+13	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+13	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+13	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+13	9019	233B	_COS			GoodSym
+13	9041	2351	_SIN			GoodSym
+13	9091	2383	_TAN			GoodSym
+13	10019	2723	_SQRT			GoodSym
+13	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+14	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+14	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+14	4423	1147	?C?FPMUL		float multiply	GoodSym
+14	4688	1250	?C?FPDIV		float division	GoodSym
+14	4845	12ED	?C?FPCMP3		float compare	GoodSym
+14	4847	12EF	?C?FPCMP		float compare	GoodSym
+14	4954	135A	?C?FPNEG		float negation	GoodSym
+14	4971	136B	?C?FCASTL			GoodSym
+14	4976	1370	?C?FCASTI			GoodSym
+14	4981	1375	?C?FCASTC			GoodSym
+14	5033	13A9	?C?CASTF			GoodSym
+14	5088	13E0	?C?FPGETOPN2			GoodSym
+14	5111	13F7	?C?FPRESULT			GoodSym
+14	5131	140B	?C?FPRESULT2			GoodSym
+14	5141	1415	?C?FPNANRESULT			GoodSym
+14	5148	141C	?C?FPUNDERFLOW			GoodSym
+14	5151	141F	?C?FPOVERFLOW			GoodSym
+14	5162	142A	?C?FP2SERIES			GoodSym
+14	5177	1439	?C?FPSERIES			GoodSym
+14	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+14	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+14	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+14	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+14	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+14	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+14	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+14	5518	158E	?C?IILDX			GoodSym
+14	5540	15A4	?C?ILDIX			GoodSym
+14	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+14	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+14	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+14	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+14	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+14	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+14	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+14	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+14	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+14	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+14	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+14	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+14	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+14	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+14	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+14	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+14	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+14	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+14	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+14	6304	18A0	?C?LLDIXDATA1			GoodSym
+14	6306	18A2	?C?LLDIXDATA8			GoodSym
+14	6313	18A9	?C?LLDIXDATA			GoodSym
+14	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+14	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+14	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+14	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+14	6455	1937	?C?OFFXADD			GoodSym
+14	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+14	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+14	6547	1993	?C?CCASE			GoodSym
+14	6585	19B9	?C?ICASE			GoodSym
+14	6630	19E6	?C?ICALL			GoodSym
+14	6634	19EA	?C?ICALL2			GoodSym
+14	6824	1AA8	?C?COPYAMD			GoodSym
+14	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+14	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+14	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+14	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+14	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+14	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+14	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+14	9019	233B	_COS			GoodSym
+14	9041	2351	_SIN			GoodSym
+14	9091	2383	_TAN			GoodSym
+14	10019	2723	_SQRT			GoodSym
+14	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+14	13655	3557	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+14	13740	35AC	?C?PSTPDATA		general pointer store to pdata (external ram)	GoodSym
+14	13749	35B5	?C?CCASE			GoodSym
+14	25959	6567	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+15	4178	1052	?C?FPSUB	?C?FPSUB517	float subtraction	GoodSym
+15	4182	1056	?C?FPADD	?C?FPADD517	float addition	GoodSym
+15	4423	1147	?C?FPMUL		float multiply	GoodSym
+15	4688	1250	?C?FPDIV		float division	GoodSym
+15	4845	12ED	?C?FPCMP3		float compare	GoodSym
+15	4847	12EF	?C?FPCMP		float compare	GoodSym
+15	4954	135A	?C?FPNEG		float negation	GoodSym
+15	4971	136B	?C?FCASTL			GoodSym
+15	4976	1370	?C?FCASTI			GoodSym
+15	4981	1375	?C?FCASTC			GoodSym
+15	5033	13A9	?C?CASTF			GoodSym
+15	5088	13E0	?C?FPGETOPN2			GoodSym
+15	5111	13F7	?C?FPRESULT			GoodSym
+15	5131	140B	?C?FPRESULT2			GoodSym
+15	5141	1415	?C?FPNANRESULT			GoodSym
+15	5148	141C	?C?FPUNDERFLOW			GoodSym
+15	5151	141F	?C?FPOVERFLOW			GoodSym
+15	5162	142A	?C?FP2SERIES			GoodSym
+15	5177	1439	?C?FPSERIES			GoodSym
+15	5239	1477	?C?CLDPTR		char (8-bit) load from general pointer	GoodSym
+15	5264	1490	?C?CLDOPTR		char (8-bit) load from general pointer with offset	GoodSym
+15	5309	14BD	?C?CILDPTR		char (8-bit) pre-increment load from general pointer	GoodSym
+15	5343	14DF	?C?CSTPTR		char (8-bit) store to general pointer	GoodSym
+15	5361	14F1	?C?IMUL		int (16-bit) multiply	GoodSym
+15	5379	1503	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+15	5464	1558	?C?SIDIV		signed int (16-bit) division	GoodSym
+15	5518	158E	?C?IILDX			GoodSym
+15	5540	15A4	?C?ILDIX			GoodSym
+15	5562	15BA	?C?ILDPTR		int (16-bit) load from general pointer	GoodSym
+15	5605	15E5	?C?ILDOPTR		int (16-bit) load from general pointer with offset	GoodSym
+15	5661	161D	?C?IILDPTR		int (16-bit) pre-increment load from general pointer	GoodSym
+15	5717	1655	?C?ISTPTR		int (16-bit) store to general pointer	GoodSym
+15	5748	1674	?C?ISTOPTR		int (16-bit) store to general pointer with offset	GoodSym
+15	5793	16A1	?C?LMUL		long (32-bit) multiply	GoodSym
+15	5932	172C	?C?ULDIV		unsigned long (32-bit) division	GoodSym
+15	6078	17BE	?C?LNEG		long (32-bit) negation	GoodSym
+15	6092	17CC	?C?SLCMP		signed long (32-bit) compare	GoodSym
+15	6114	17E2	?C?ULCMP		unsigned long (32-bit) compare	GoodSym
+15	6131	17F3	?C?ULSHR		unsigned long (32-bit) shift right	GoodSym
+15	6150	1806	?C?SLSHR		signed long (32-bit) shift right	GoodSym
+15	6170	181A	?C?LSHL		long (32-bit) shift left	GoodSym
+15	6189	182D	?C?LLDPTR		long (32-bit) load from general pointer	GoodSym
+15	6221	184D	?C?LSTPTR		long (32-bit) store to general pointer	GoodSym
+15	6247	1867	?C?LLDIDATA		long (32-bit) load from idata (indirect ram access)	GoodSym
+15	6259	1873	?C?LLDCODE		long (32-bit) load from code space	GoodSym
+15	6275	1883	?C?LLDIDATA0		long (32-bit) load from idata (indirect ram access) into r3-r0	GoodSym
+15	6288	1890	?C?LLDCODE0		long (32-bit) load from code space into r3-r0	GoodSym
+15	6304	18A0	?C?LLDIXDATA1			GoodSym
+15	6306	18A2	?C?LLDIXDATA8			GoodSym
+15	6313	18A9	?C?LLDIXDATA			GoodSym
+15	6357	18D5	?C?LSTIDATA		long (32-bit) store to idata (indirect ram access)	GoodSym
+15	6369	18E1	?C?LSTXDATA		long (32-bit) store to xdata	GoodSym
+15	6381	18ED	?C?LSTKIDATA		long (32-bit) constant store to idata (indirect ram access)	GoodSym
+15	6406	1906	?C?LSTKXDATA		long (32-bit) constant store to xdata	GoodSym
+15	6455	1937	?C?OFFXADD			GoodSym
+15	6467	1943	?C?PLDPTR		general pointer load from general pointer	GoodSym
+15	6499	1963	?C?PLDOPTR		general pointer load from general pointer with offset	GoodSym
+15	6547	1993	?C?CCASE			GoodSym
+15	6585	19B9	?C?ICASE			GoodSym
+15	6630	19E6	?C?ICALL			GoodSym
+15	6634	19EA	?C?ICALL2			GoodSym
+15	6824	1AA8	?C?COPYAMD			GoodSym
+15	6862	1ACE	?C?LLDXDATA		long (32-bit) load from xdata	GoodSym
+15	6874	1ADA	?C?LLDPDATA		long (32-bit) load from pdata (external ram)	GoodSym
+15	6886	1AE6	?C?LSTPDATA		long (32-bit) store to pdata (external ram)	GoodSym
+15	6898	1AF2	?C?PLDIDATA		general pointer load from idata (indirect ram access)	GoodSym
+15	6907	1AFB	?C?PLDXDATA		general pointer load from xdata	GoodSym
+15	6916	1B04	?C?PLDPDATA		general pointer load from pdata (external ram)	GoodSym
+15	6925	1B0D	?C?PLDCODE		general pointer load from code space	GoodSym
+15	9019	233B	_COS			GoodSym
+15	9041	2351	_SIN			GoodSym
+15	9091	2383	_TAN			GoodSym
+15	10019	2723	_SQRT			GoodSym
+15	10296	2838	?C?SLDIV		signed long (32-bit) division	GoodSym
+15	14812	39DC	?C?UIDIV		unsigned int (16-bit) division	GoodSym
+15	14897	3A31	?C?PSTPDATA		general pointer store to pdata (external ram)	GoodSym
+15	14906	3A3A	?C?CCASE			GoodSym

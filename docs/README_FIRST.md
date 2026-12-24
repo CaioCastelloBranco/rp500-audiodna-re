@@ -2,9 +2,13 @@
 
 **Project:** Assess whether the GSP1101 user-cabinet (IR) feature can be ported to the DigiTech RP500, and build as much of it as the hardware allows.
 
-**Start here if you are new:** `00_master/PROJECT_STATE.md` (what is done, what is open, what to do next) and `00_master/TOOLCHAIN.md` (every tool, how to restore it, how to run every check). Attribution for the models and tools that produced this work: `00_master/CREDITS.md`.
+**Start here if you are new:** `00_master/PROJECT_STATE.md` (what is done, what is open, what to do next) and `00_master/TOOLCHAIN.md` (every tool, how to restore it, how to run every check). For the follow-on "reverse all the code" project: `00_master/ALL_WE_KNOW.md` (handoff) and `00_master/ROADMAP.md` (phases and effort). Attribution for the models and tools that produced this work: `00_master/CREDITS.md`.
 
-**Archive date:** 2026-11-12
+**Consolidated result (2026-12-01):** `00_master/WHAT_WE_ACCOMPLISHED.md` — the whole project on one page: what is proven, what was corrected, and the one remaining gate.
+
+**Audit it:** `python 04_analysis_scripts\reproduce_all.py` (one command; expected `253/253`, `166/166`, `12/12`). What is and is not tracked, and what no folder can prove: `00_master/AUDITOR_GUIDE.md`.
+
+**Archive date:** 2026-11-12 (updated 2026-12-01)
 
 > **2026-11-12 update — the two-chip question is settled.** The GSP1101's two
 > DSPs and the RP500's one DSP are the **same `72-1002` AudioDNA2** part (GSP
@@ -54,7 +58,7 @@ whole scheme, the copy-and-audit procedure and the reading order are in
 | `09_builds` | Patched firmware builds (flat `.bin` + `.DigBin`) and the **2.1 updater** |
 | `IR` | Custom cabinet impulse responses used for the hardware test (WAV source files) |
 
-Project root also contains `verify_all.py` — the self-contained checker that validates every claim in this archive against the artifacts above (**253 checks, all passing**) — and `04_analysis_scripts/audit_claims.py`, a second, independent claim-by-claim audit (**102 checks, all passing**).
+Project root also contains `verify_all.py` — the self-contained checker that validates every claim in this archive against the artifacts above (**253 checks, all passing**) — and `04_analysis_scripts/audit_claims.py`, a second, independent claim-by-claim audit (**138 checks, all passing**).
 
 ### The scripts that matter most
 
@@ -78,6 +82,29 @@ Project root also contains `verify_all.py` — the self-contained checker that v
 | `04_analysis_scripts/ucsim_check.py` | 8051 test bench: assemble → link → run → compare with Python |
 | `04_analysis_scripts/usercab_wire.c` / `wire_8051.asm` | portable wire logic (host build + 8051 build) |
 | `04_analysis_scripts/extract_updater_resources.ps1` | restores the updater's embedded resources into the reconstructed source |
+| `04_analysis_scripts/corpus_manifest.py` | Phase 0: hashes/classifies the corpus; `--check` re-verifies (`00_master/CORPUS_MANIFEST.md`) |
+| `04_analysis_scripts/session_search.py` | searches the OpenCode session history for prior findings before re-deriving them |
+| `04_analysis_scripts/bank15_seeds.py` | derives function-entry seeds for a raw bank image (Ghidra finds none on its own) |
+| `04_analysis_scripts/bank15_report.py` | turns the Ghidra bank dump into function and DSP-access tables |
+| `04_analysis_scripts/bank_sweep.py` | runs the whole pipeline (slice → seed → import → dump → table) across every bank |
+| `04_analysis_scripts/bank_audit.py` | structural audit: overlaps, multi-range bodies, duplicate bodies, bad endings |
+| `04_analysis_scripts/bank_inventory.py` | authoritative inventory (audit + dump from one program state), hex entries |
+| `04_analysis_scripts/inventory_stats.py` | precision summary of the inventory (clean vs fragments, duplicates, per-bank) |
+| `04_analysis_scripts/keil_symbols.py` | converts an `at51 libfind` JSON into a per-bank symbol table (`05_evidence/2026-12-01_keil_symbols.tsv`) |
+| `04_analysis_scripts/apply_keil_symbols.py` | applies that table to every bank program in Ghidra (rename/create + comment) |
+| `04_analysis_scripts/keil_callers.py` | product → C51 runtime call map (`05_evidence/2026-12-01_keil_callers.tsv`) |
+| `04_analysis_scripts/ghidra_scripts/DecompileAt.java` | decompile the function containing given addresses (A/B comparisons) |
+| `04_analysis_scripts/ghidra_env.py` | resolves the Ghidra launcher (`GHIDRA_HOME`) and reports its version |
+| `04_analysis_scripts/resolve_icall.py` | resolves Keil `?C?ICALL2` sites by emulating the DPTR table chain |
+| `04_analysis_scripts/merge_fragments.py` | merges fall-through blocks into logical functions (14,903 → 9,836) |
+| `04_analysis_scripts/far_call_targets.py` | enumerates the far-call surface (16 dispatchers, 508 thunks/bank; 95 target bank 15) and classifies targets |
+| `04_analysis_scripts/gsp_cab_tables.py` | extracts the GSP cabinet label tables (44 / 22 / 32 entries) |
+| `04_analysis_scripts/gsp_params.py` | extracts the GSP parameter-name table (158 names) |
+| `04_analysis_scripts/bank_extract.py` | normalises the three image layouts to flat bank bodies |
+| `04_analysis_scripts/cross_image.py` | compares two inventories by instruction-body hash |
+| `04_analysis_scripts/check_gsp_layout.py` | proves the GSP interleaved body offsets (and the +8 correction) |
+| `04_analysis_scripts/dsp_driver_xref.py` | call-site map and constant-`DPTR` port map for the DSP driver |
+| `04_analysis_scripts/ghidra_scripts/` | `SeedBank15`, `DumpBank15`, `ProbeProgram` — headless Ghidra helpers |
 
 ---
 
@@ -335,7 +362,7 @@ Total **2048 bytes** (`0x800`):
 **WAV rules:** RIFF/WAVE, `fmt ` size `0x10`, PCM format 1, 1–2 ch, **44100 Hz only**, 16/24/32-bit, valid `data` chunk; first 128 left-channel frames (right discarded); option bit raises cap to 208.
 **Transport, GSP1101 (the reference):** USB-MIDI SysEx via HMG `Super7TxSysexMsg`, **chunked**: handshake (`0x01`), then one `0x7A` message per `0x100`-byte chunk (`<addr32 BE> <len16 BE> <packed data>`), then one `0x73` commit (`30 01 <cabIdx> <flag>`). Header is `F0 00 00 10 00 5E 05` and is read from the device's handshake reply, not hardcoded. Payload is Super7-packed (1 MSB byte per 7 bytes) and terminated with `XOR(after F0) & 0x7F` + `F7`. Full detail: `06_deliverable/gsp1101_to_rp500_feasibility.md` §11.6–11.7.
 
-**Transport, RP500 (what the port must use):** the device's **own** preset protocol — *not* the GSP's framing above. gdigi (`07_open_source_tools/gdigi/`) is a working client: `MOVE_PRESET` (`0x39`) with `<srcBank> <srcIndex> <dstBank> <dstIndex> <name>\0 <flags>` saves a slot; `RECEIVE_PRESET_PARAMETERS` (`0x2D`) fills the edit buffer; `REQUEST_PRESET` (`0x2A`) pulls one back. No Super7, no XOR checksum. **All 12 of gdigi's message IDs are in the RP500 firmware's dispatch table** (bank 7 `0x699E`). Detail: `06_deliverable/rp500_preset_protocol.md`.
+**Transport, RP500 (what the port must use):** the device's **own** preset protocol — *not* the GSP's framing above. gdigi (`07_open_source_tools/gdigi/`) is a working client: `MOVE_PRESET` (`0x39`) with `<srcBank> <srcIndex> <dstBank> <dstIndex> <name>\0 <flags>` saves a slot; `RECEIVE_PRESET_PARAMETERS` (`0x2D`) fills the edit buffer; `REQUEST_PRESET` (`0x2A`) pulls one back. No Super7, no XOR checksum. **All 12 of gdigi's message IDs are in the RP500 firmware's dispatch table** (bank 7 `0x698D`). Detail: `06_deliverable/rp500_preset_protocol.md`.
 
 ### Flash Headroom
 `0xFF` free-space census (runs ≥ 256 B), per build:

@@ -1,0 +1,83 @@
+bank	site	service	func	func_size	stream_cells_in_func
+0	C1C4	write-byte	C050	435	
+0	C28D	write-byte	C203	1111	
+0	C2DC	write-byte	C203	1111	
+0	D7BE	write-byte			
+0	E0C5	write-byte	DFF7	265	
+0	E0E3	write-byte	DFF7	265	
+0	E696	write-byte			
+3	F90E	write-byte	F859	512	
+3	F954	write-byte	F859	512	
+3	FA18	write-byte	F859	512	
+4	D2E7	write-byte			
+4	F8EF	write-byte	F878	157	
+9	A836	write-byte			
+9	A857	write-byte			
+10	A037	write-byte			
+10	CAB9	write-byte	CA76	250	
+10	CAE7	write-byte	CA76	250	
+10	CB15	write-byte	CA76	250	
+10	CB43	write-byte	CA76	250	
+0	C42B	read-bytes	C203	1111	
+0	C5AD	read-bytes	C203	1111	
+0	CD4C	read-bytes			
+0	CD7C	read-bytes			
+0	CDC3	read-bytes			
+0	CDDB	read-bytes			
+0	CE28	read-bytes			
+0	DCD6	read-bytes	DC53	136	
+0	DDA0	read-bytes	DD67	90	
+0	F05F	read-bytes			
+0	F084	read-bytes			
+3	F8F5	read-bytes	F859	512	
+3	F93B	read-bytes	F859	512	
+3	FA25	read-bytes	F859	512	
+6	EBC1	read-bytes			
+6	F406	read-bytes			
+8	ECE8	read-bytes	ECE2	29	
+8	ED8C	read-bytes	ED54	199	
+8	EE9E	read-bytes			
+10	8882	read-bytes	8727	1435	
+10	89C3	read-bytes	8727	1435	
+10	96EE	read-bytes	9678	393	
+10	9752	read-bytes	9678	393	
+10	987C	read-bytes	9801	429	
+10	9901	read-bytes	9801	429	
+10	999B	read-bytes	9801	429	
+10	9E00	read-bytes			
+10	9E17	read-bytes			
+10	9E44	read-bytes			
+10	9E94	read-bytes			
+10	9ED9	read-bytes			
+10	9FB1	read-bytes			
+10	A01E	read-bytes			
+10	AA80	read-bytes	A99A	639	
+10	AAA5	read-bytes	A99A	639	
+10	AB64	read-bytes	A99A	639	
+10	AB9C	read-bytes	A99A	639	
+10	AEB2	read-bytes			
+10	B054	read-bytes	AF02	500	
+10	B07B	read-bytes	AF02	500	
+10	B0A2	read-bytes	AF02	500	
+10	B0C9	read-bytes	AF02	500	
+10	B0F0	read-bytes	AF02	500	
+10	B9A1	read-bytes	B984	396	
+10	BAF9	read-bytes	B984	396	
+10	BF3C	read-bytes	BE54	272	
+10	E608	read-bytes	E5DB	139	
+10	E9E1	read-bytes	E9A9	109	
+10	EA0C	read-bytes	E9A9	109	
+0	CFA6	refresh-page			
+0	CFAB	refresh-page			
+3	F8CD	refresh-page	F859	512	
+3	F9C0	refresh-page	F859	512	
+3	F9D0	refresh-page	F859	512	
+6	F412	refresh-page			
+6	F417	refresh-page			
+10	A002	refresh-page			
+10	A0EB	refresh-page	A0D0	301	
+10	A0F4	refresh-page	A0D0	301	
+10	D7C7	refresh-page	D798	195	
+11	FFBD	refresh-page			
+0	C6AE	far-copy	C65A	127	
+0	CCF2	far-copy			

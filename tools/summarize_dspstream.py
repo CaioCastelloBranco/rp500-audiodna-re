@@ -3,12 +3,11 @@
 import hashlib
 import pathlib
 import re
-import tempfile
 
-TEMP = pathlib.Path(tempfile.gettempdir()) / "opencode" / "rp500_banks"
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+TEMP = pathlib.Path(r"C:\Users\Caio\AppData\Local\Temp\opencode\rp500_banks")
+ROOT = pathlib.Path(r"D:\OPENCODE\RP500")
 src = TEMP / "stream_out.txt"
-dst = ROOT / "evidence" / "2026-11-11_ucsim_dspstream_long.md"
+dst = ROOT / "05_evidence" / "2026-11-11_ucsim_dspstream_long.md"
 
 log = src.read_text(encoding="utf-8", errors="replace")
 cur = None

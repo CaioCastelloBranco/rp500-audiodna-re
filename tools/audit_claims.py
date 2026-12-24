@@ -615,6 +615,231 @@ if os.path.exists(_stream_log):
 else:
     print("  (skipped: no archived DSP-stream log)")
 
+# ---------------------------------------------------------------- [12b] ---
+print("\n[12b] DSP driver handshake, bank 15 (Phase 1, 2026-12-01)")
+_c9 = {
+    "cfg_bound": (0xB872, "9471ee940050"),
+    "cfg_skip": (0xB879, "ef64594e6018"),
+    "cfg_dest": (0xB88E, "ee34d08f82f583edf0"),
+    "arm": (0xBE19, "90fdfce04401f090e000f0"),
+    "wait_bit2": (0xBE2B, "652f20e2"),
+    "avail_bit3": (0xBE52, "e52f30e3"),
+    "ack_bit0": (0xBE57, "90d070e05401f52e"),
+    "pump_dptr": (0xBE9E, "243bf582742e3ef583e493"),
+    "pump_store": (0xBEA9, "90d070f0"),
+}
+for _name, (_addr, _want) in _c9.items():
+    _exp = bytes.fromhex(_want)
+    check("bank15 0x%04X: %s" % (_addr, _name),
+          b15[_addr:_addr + len(_exp)] == _exp,
+          b15[_addr:_addr + len(_exp)].hex(" "))
+check("the 113-byte config block is identical in banks 14 and 15",
+      b14[0x2C80:0x2C80 + 113] == b15[0x2CBB:0x2CBB + 113])
+_cfg_bound = b15[0xB873]
+check("the copy bound is 0x71 = 113, so the last index 0x70 lands on 0xD070",
+      _cfg_bound == 0x71 and 0xD000 + _cfg_bound - 1 == 0xD070,
+      "bound=%d last=0x%04X" % (_cfg_bound, 0xD000 + _cfg_bound - 1))
+
+# --- the stream command byte (C10) ----------------------------------------
+def _e000_literals(img):
+    vals = set()
+    for _k in range(len(img) // 0x10000):
+        _b = bank(img, _k)
+        _i = 0
+        while True:
+            _j = _b.find(b"\x90\xe0\x00", _i)
+            if _j < 0:
+                break
+            _seg = _b[_j:_j + 12]
+            for _t in range(3, 10):
+                if _seg[_t] == 0x74 and _t + 2 < len(_seg) and _seg[_t + 2] == 0xF0:
+                    vals.add(_seg[_t + 1])
+                    break
+                if _seg[_t] == 0xF0 and _t == 3:
+                    break
+            _i = _j + 1
+    return vals
+
+
+for _name, _path in (("v12", "rp500_v12.bin"), ("v14", "rp500_v14.bin"),
+                     ("v20", "rp500_v20.bin"), ("fw", "rp500_fw.bin")):
+    _img = readfile(os.path.join(FW, _path))
+    check("literal 0xE000 commands in RP500 %s are exactly 0xC0/0xC1" % _name,
+          _e000_literals(_img) == {0xC0, 0xC1})
+check("no RP500 build writes 0xA0 to 0xE000 (pattern 90 E0 00 74 A0 F0)",
+      all(b"\x90\xe0\x00\x74\xa0\xf0" not in readfile(os.path.join(FW, p))
+          for p in ("rp500_v12.bin", "rp500_v14.bin", "rp500_v20.bin",
+                    "rp500_fw.bin")))
+check("bank 14 writes literal 0xC0 (ready) and 0xC1 (start) to 0xE000",
+      b14[0x9A04:0x9A07] == b"\x74\xc0\xf0" and
+      b14[0x9A29:0x9A2C] == b"\x74\xc1\xf0")
+check("bank 15 derives the command from 0xFDFC: |1 at 0xBE19, &~1 at 0xBDF3",
+      b15[0xBE1D:0xBE20] == b"\x44\x01\xf0" and
+      b15[0xBDF7:0xBDFA] == b"\x54\xfe\xf0")
+check("the 0xA0 near bank 15 0xD6B7 targets 0xD01F, not 0xE000",
+      b15[0xD6B4:0xD6BA] == b"\x90\xd0\x1f\x74\xa0\xf0")
+
+# --- GSP interleaved layout (C11) ----------------------------------------
+_c63raw = readfile(os.path.join(FW, "c63_fw.bin"))
+_stub = bytes.fromhex("ea806802307a5391")
+check("GSP bank bodies start at k*0x10008 (not +8)",
+      _c63raw[0:8] == _stub and _c63raw[0x10008:0x10010] == _stub
+      and _c63raw[8:16] != _stub,
+      _c63raw[0:8].hex(" "))
+check("the C63 stream base-build instruction is at body offset 0x2F46",
+      (_c63raw.find(bytes.fromhex("74032ef582e43426f583")) % 0x10000) == 0x2F46)
+
+# --- no per-cab EQ (C12) --------------------------------------------------
+_b8 = _c63raw[8 * 0x10008:8 * 0x10008 + 0x10000]
+_pnames = {n.decode() for n in re.findall(rb"[A-Z][A-Z0-9_]{2,30}",
+                                          _b8[0xD800:0xEA00])}
+check("the only CAB_ parameters are CAB_TYPE and CAB_EN_XLR_LPF",
+      {n for n in _pnames if n.startswith("CAB_")} ==
+      {"CAB_TYPE", "CAB_EN_XLR_LPF"})
+check("the EQ_ block has at least 7 parameters",
+      len({n for n in _pnames if n.startswith("EQ_")}) >= 7)
+
+# --- far-call dispatchers, stale DPTR, GSP block pump (2026-12-01) -------
+_rp = readfile(os.path.join(FW, "rp500_v20.bin"))
+_b0 = _rp[0:0x10000]
+_pro = bytes.fromhex("e5 90 54 0f c4 03 c0 e0 74 02 c0 e0 c0 82 c0 83")
+_disps = {}
+for _o in range(len(_b0) - 19):
+    if _b0[_o:_o + 16] != _pro or _b0[_o + 16] != 0x02:
+        continue
+    _dest = (_b0[_o + 17] << 8) | _b0[_o + 18]
+    if 0x200 <= _dest <= 0x278 and (_dest - 0x200) % 8 == 0:
+        _k = (_dest - 0x200) // 8
+        if _b0[_dest:_dest + 4] == bytes([0x75, 0x90, 0xF0 | _k, 0x22]):
+            _disps[_o] = _k
+check("RP500 bank 0 has 16 dispatchers at 0x027C+0x13k, stub P1=F0|k",
+      sorted(_disps) == [0x27C + 0x13 * k for k in range(16)] and
+      all(_disps[0x27C + 0x13 * k] == k for k in range(16)))
+_fc_n = {}
+for _sb in range(16):
+    _b = _rp[_sb * 0x10000:(_sb + 1) * 0x10000]
+    _fc_n[_sb] = sum(1 for _i in range(len(_b) - 5)
+                     if _b[_i] == 0x90 and _b[_i + 3] == 0x02 and
+                     ((_b[_i + 4] << 8) | _b[_i + 5]) in _disps)
+check("each RP500 bank carries 508 far-call thunks",
+      set(_fc_n.values()) == {508}, str(sorted(set(_fc_n.values()))))
+_t15 = set()
+for _sb in range(16):
+    _b = _rp[_sb * 0x10000:(_sb + 1) * 0x10000]
+    for _i in range(len(_b) - 5):
+        if (_b[_i] == 0x90 and _b[_i + 3] == 0x02 and
+                ((_b[_i + 4] << 8) | _b[_i + 5]) == 0x0399):
+            _t15.add((_b[_i + 1] << 8) | _b[_i + 2])
+check("the 0x0399 subset has 95 distinct bank-15 targets", len(_t15) == 95,
+      str(len(_t15)))
+_f9d = b15[0x9D44:0x9F0B]
+check("9D44 polls D05A with a constant DPTR and contains no D05B constant",
+      b15[0x9EA9:0x9EAD] == bytes.fromhex("90 d0 5a e0") and
+      _f9d.find(bytes.fromhex("90 d0 5b")) < 0)
+check("9D44's 0x9ED5 MOVX follows MOV DPL/DPH (computed, not D05A)",
+      b15[0x9ECE:0x9ED6] == bytes.fromhex("f5 82 e4 34 fe f5 83 e0"))
+_pump = bytes.fromhex("74 83 2f f5 82 e4 34 14 f5 83 e0")
+check("C63 drain copy indexes 0x1483 with the ring index", _pump in _c63raw)
+_c48 = readfile(os.path.join(FW, "c48_fw.bin"))
+check("C48 (pre-user-cab) carries the same source-side copy", _pump in _c48)
+_b15c = _c63raw[15 * 0x10008:15 * 0x10008 + 0x10000]
+check("C63 masks the 0x1483 ring index with 0x3F",
+      _b15c[0xD818:0xD81F] == bytes.fromhex("90 14 c5 e0 54 3f f0"))
+check("C63 0x1480 table is 5-byte strided and read with MOVC",
+      _b15c[0x4256:0x4265] ==
+      bytes.fromhex("75 f0 05 a4 24 80 f5 82 e4 34 14 f5 83 e4 93"))
+_b7 = _rp[7 * 0x10000:8 * 0x10000]
+_p, _tbl = 0x698D, {}
+while True:
+    _hi, _lo, _case = _b7[_p], _b7[_p + 1], _b7[_p + 2]
+    if _hi == 0 and _lo == 0:
+        _default = (_b7[_p + 2] << 8) | _b7[_p + 3]
+        break
+    _tbl[_case] = (_hi << 8) | _lo
+    _p += 3
+check("RP500 dispatch: 31 cases at 0x698D, default 0x6A99",
+      len(_tbl) == 31 and _default == 0x6A99 and _p == 0x69EA,
+      "%d %04X" % (len(_tbl), _default))
+check("RP500 0x2D/0x39/0x3A map to B80C/8BCD/ABD2",
+      _tbl.get(0x2D) == 0x6A5D and _b7[0x6A5D:0x6A60] == bytes.fromhex("12 b8 0c") and
+      _tbl.get(0x39) == 0x6A62 and _b7[0x6A62:0x6A65] == bytes.fromhex("12 8b cd") and
+      _tbl.get(0x3A) == 0x6A67 and _b7[0x6A67:0x6A6A] == bytes.fromhex("12 ab d2"))
+check("RP500 0x7A has a real block-write handler (0x6A44 -> 9192)",
+      _tbl.get(0x7A) == 0x6A44 and _b7[0x6A44:0x6A47] == bytes.fromhex("12 91 92"))
+check("RP500 0x73/0x74 map to A328/EA25",
+      _tbl.get(0x73) == 0x6A3A and _b7[0x6A3A:0x6A3D] == bytes.fromhex("12 a3 28") and
+      _tbl.get(0x74) == 0x6A3F and _b7[0x6A3F:0x6A42] == bytes.fromhex("12 ea 25"))
+
+# --- fixed DSP init and parameter index (agent_desc, 2026-12-01) ---------
+_ad15 = _rp[15 * 0x10000:16 * 0x10000]
+_ad14 = _rp[14 * 0x10000:15 * 0x10000]
+_ad_desc = bytes.fromhex("c9 12 12 34 12 10 00 09 01 01 0c 50 0a 20 01 00 "
+                         "12 ab 02 0a ed 02 00 1f")
+_ad_img = _ad15[0x2CBB:0x2CBB + 0x71]
+check("RP500 0xB7E0 is ADD A,ACC (25 E0), not an immediate",
+      _ad15[0xB7E0:0xB7E2] == bytes.fromhex("25 e0"))
+check("RP500 0x2E2C[0] is the DSP base 0xD000",
+      _ad15[0x2E2C:0x2E2E] == b"\xd0\x00")
+check("the 24-byte DSP descriptor occurs exactly twice in the image",
+      _rp.count(_ad_desc) == 2, str(_rp.count(_ad_desc)))
+check("the 113-byte register image occurs twice and is identical in banks 14/15",
+      _rp.count(_ad_img) == 2 and _ad14[0x2C80:0x2C80 + 0x71] == _ad_img)
+check("the DSP builder is start-up only (3x LCALL B7C3, 3x LCALL BDE7)",
+      _rp.count(bytes.fromhex("12 b7 c3")) == 3 and
+      _rp.count(bytes.fromhex("12 bd e7")) == 3)
+_ad_b6 = _rp[6 * 0x10000:7 * 0x10000]
+check("RP500 parameter index: slot 0 WAH_ONBY, slot 25 CAB_TYPE, slot 103 LFO2_WAVE",
+      _ad_b6[0xC563:0xC563 + 9] == b"WAH_ONBY\x00" and
+      _ad_b6[0xC563 + 18 * 25:0xC563 + 18 * 25 + 9] == b"CAB_TYPE\x00" and
+      _ad_b6[0xC563 + 18 * 103:0xC563 + 18 * 103 + 9] == b"LFO2_WAVE")
+
+# --- SST29AL016 flash driver (agent_storage, 2026-12-01) -----------------
+_sst = _rp[15 * 0x10000:16 * 0x10000]
+check("RP500 SST sector-erase sequence at bank15 0xA2B6",
+      _sst[0xA2B6:0xA2D8] == bytes.fromhex(
+          "90 aa aa 74 aa f0 90 55 55 74 55 f0 90 aa aa 74 80 f0 "
+          "74 aa f0 90 55 55 74 55 f0 74 30 8c 83 8d 82 f0"))
+check("RP500 SST word-program sequence at bank15 0xA37F",
+      _sst[0xA37F:0xA398] == bytes.fromhex(
+          "90 aa aa 74 aa f0 90 55 55 74 55 f0 90 aa aa 74 a0 f0 "
+          "8c 85 8d 84 d0 e0 f0"))
+_sst_refs = 0
+for _k in range(16):
+    _b = _rp[_k * 0x10000:(_k + 1) * 0x10000]
+    for _a in (0xA298, 0xA34A, 0xA3C2):
+        for _op in (0x12, 0x02, 0x01, 0x11):
+            _sst_refs += _b.count(bytes([_op, _a >> 8, _a & 0xFF]))
+check("the SST driver has no static call/jump reference", _sst_refs == 0,
+      str(_sst_refs))
+check("board photo of the SST29AL016 flash is archived",
+      os.path.exists(os.path.join(ROOT, "05_evidence", "board",
+                                  "10_flash_SST29AL016J.jpg")))
+
+# --- DSP gate evidence (agent_dspgate, 2026-12-01) -----------------------
+_gate_stores = []
+for _k in range(16):
+    _b = _rp[_k * 0x10000:(_k + 1) * 0x10000]
+    _i = 0
+    while True:
+        _j = _b.find(bytes.fromhex("90 d0 70 f0"), _i)
+        if _j < 0:
+            break
+        _gate_stores.append((_k, _j))
+        _i = _j + 1
+check("exactly two stores to the DSP data port 0xD070 exist",
+      _gate_stores == [(14, 0x9AB7), (15, 0xBEA9)], str(_gate_stores))
+check("DSPGATE-1 patch targets are the stock bytes 3B/2E",
+      _rp[0x0FBE9F] == 0x3B and _rp[0x0FBEA3] == 0x2E)
+check("bank 15 0xE100 is free (0xFF) for the DSPGATE-1 table",
+      all(b == 0xFF for b in _rp[0x0FE100:0x0FE140]))
+check("the DSP bridge source 0x2E53 starts with E6 06 25",
+      _rp[0x0F2E53:0x0F2E56] == bytes.fromhex("e6 06 25"))
+_cmd = open(os.path.join(ROOT, "05_evidence", "dspstream.cmd"),
+            encoding="utf-8", errors="replace").read()
+check("the uCsim DSP model is an unconditional ACK (no length bound)",
+      "fill xram 0xd0ff" in _cmd and "break xram w 0xd070" in _cmd and
+      "expression xram[0xd06e]=(xram[0xd06e]^4)|8" in _cmd)
+
 # ----------------------------------------------------------------- [13] ----
 print("\n[13] Archive hygiene")
 for f in ("00_master/README_FIRST.md", "00_master/PROJECT_STATE.md",

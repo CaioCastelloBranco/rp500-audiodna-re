@@ -1,0 +1,99 @@
+table	bank	offset	name
+internal	11	D893	DIGI STONER
+internal	11	D89F	DIGI DARKMETAL
+internal	11	D8AE	DIGI TRANSISTR
+internal	11	D8BD	DIGI BROWN
+internal	11	D8C8	DIGI MOSH
+internal	11	D8D2	DREAD ACOUSTIC
+internal	11	D8E1	JMBO ACOUSTIC
+internal	11	D8EF	DIRECT
+internal	11	D8F6	CHAMP1X8
+internal	11	D8FF	DLUX1X12
+internal	11	D908	DXRV1X12
+internal	11	D911	BRIT1X12
+internal	11	D91A	GBSN1X12
+internal	11	D923	BMAN2X12
+internal	11	D92C	TWIN2X12
+internal	11	D935	BRIT2X12
+internal	11	D93E	JAZZ2X12
+internal	11	D947	BMAN4X10
+internal	11	D950	CLAS4X12
+internal	11	D959	GREN4X12
+internal	11	D962	FANE4X12
+internal	11	D96B	BOTQ4X12
+internal	11	D974	VNTG4X12
+internal	11	D97D	RECT4X12
+internal	11	D986	SOLO4X12
+internal	11	D98F	BRGT2X12
+internal	11	D998	METL4X12
+internal	11	D9A1	ROCK4X12
+internal	11	D9AA	ALTR4X12
+internal	11	D9B3	DVTG4X12
+internal	11	D9BC	CHNK4X12
+internal	11	D9C5	SPNK4X12
+internal	11	D9CE	DIGISPKR
+internal	11	D9D7	DIRECT  
+internal	11	D9E0	USER 1
+internal	11	D9E7	USER 2
+internal	11	D9EE	USER 3
+internal	11	D9F5	USER 4
+internal	11	D9FC	USER 5
+internal	11	DA03	USER 6
+internal	11	DA0A	USER 7
+internal	11	DA11	USER 8
+internal	11	DA18	USER 9
+internal	11	DA1F	USER 10
+display_subset	5	4581	CHAMP 1X8
+display_subset	5	458B	DELUXE 1X12
+display_subset	5	4597	DLXE RVB 1X12
+display_subset	5	45A5	BRITISH 1X12
+display_subset	5	45B2	GIBSON 1X12
+display_subset	5	45BE	BLONDE 2X12
+display_subset	5	45CA	TWIN 2X12
+display_subset	5	45D4	BRITISH 2X12
+display_subset	5	45E1	JAZZ 2X12
+display_subset	5	45EB	BASSMAN 4X10
+display_subset	5	45F8	BRITISH 4X12
+display_subset	5	4605	GREENBACK 4X12
+display_subset	5	4614	FANE 4X12
+display_subset	5	461E	BOUTIQUE 4X12
+display_subset	5	462C	VINTAGE 4X12
+display_subset	5	4639	RECTIFIED 4X12
+display_subset	5	4648	DIGI SOLO 4X12
+display_subset	5	4657	DIGI BRT 2X12
+display_subset	5	4665	DIGI METAL 4X12
+display_subset	5	4675	DIGI ROCK 4X12
+display_subset	5	4684	DIGI ALT 4X12
+display_subset	5	4692	DIGI VNTG 4X12
+display	5	46B0	USER 1
+display	5	46B7	USER 2
+display	5	46BE	USER 3
+display	5	46C5	USER 4
+display	5	46CC	USER 5
+display	5	46D3	USER 6
+display	5	46DA	USER 7
+display	5	46E1	USER 8
+display	5	46E8	USER 9
+display	5	46EF	USER 10
+display	5	4581	CHAMP 1X8
+display	5	458B	DELUXE 1X12
+display	5	46F7	DELUXE REVERB 1X12
+display	5	45A5	BRITISH 1X12
+display	5	45B2	GIBSON 1X12
+display	5	45BE	BLONDE 2X12
+display	5	45CA	TWIN 2X12
+display	5	45D4	BRITISH 2X12
+display	5	45E1	JAZZ 2X12
+display	5	45EB	BASSMAN 4X10
+display	5	45F8	BRITISH 4X12
+display	5	4605	GREENBACK 4X12
+display	5	4614	FANE 4X12
+display	5	461E	BOUTIQUE 4X12
+display	5	462C	VINTAGE 4X12
+display	5	4639	RECTIFIED 4X12
+display	5	470A	DIGITECH SOLO 4X12
+display	5	471D	DIGITECH BRIGHT 2X12
+display	5	4732	DIGITECH METAL 4X12
+display	5	4746	DIGITECH ROCK 4X12
+display	5	4759	DIGITECH ALT 4X12
+display	5	476B	DIGITECH VINTAGE 4X12

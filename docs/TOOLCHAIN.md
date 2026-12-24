@@ -12,8 +12,8 @@ state as of **2026-11-11**.
 | **SDCC** | 4.5.0 | `winget install SDCC.SDCC` | `C:\Program Files\SDCC\bin` | mcs-51 **compiler** (`sdcc.exe`), assembler (`sdas8051.exe`), linker (`sdld.exe`), uCsim simulator (`s51.exe` 0.8.15) |
 | **Zig** | 0.17.1 | `winget install zig.zig` | `%LOCALAPPDATA%\Microsoft\WinGet\Packages\zig.zig_…\zig-x86_64-windows-0.17.1\zig.exe` | host C compiler (`zig cc`) — the test oracle for the "compile twice" build |
 | **.NET runtimes** | 6.0.36 / 8.0.22 / 10.0.14 | pre-existing | `C:\Program Files\dotnet` | running `ilspycmd`, the .NET updater |
-| **Ghidra** | 12.1.4 PUBLIC | pre-existing | `D:\Antigravity\ghidra_12.1.4_PUBLIC` | 8051 disassembly (`8051:BE:16:default`), headless analysis |
-| **Python** | 3.13.2 | pre-existing | `%LOCALAPPDATA%\Programs\Python\Python313` | all analysis scripts |
+| **Ghidra** | **12.2 PUBLIC** (12.1.4 kept for the baseline) | pre-existing | `D:\Program Files\OpenCode\ghidra-12.2\ghidra_12.2_PUBLIC` (12.1.4: `D:\Program Files\OpenCode\ghidra`) | 8051 disassembly (`8051:BE:16:default`), headless analysis |
+| **Python** | 3.13.2 | pre-existing | `C:\Users\Caio\AppData\Local\Programs\Python\Python313` | all analysis scripts |
 | **PowerShell** | 5.1.19041 | pre-existing | — | Mono.Cecil resource extraction, `verify_all` glue |
 | **REA** | — | MCP server | — | managed/binary analysis through the `tools.rea.*` interface |
 | **Git** | 2.56.0 | `winget install Git.Git` | `C:\Program Files\Git\cmd` | version control for the whole archive |
@@ -145,8 +145,25 @@ the last one; add `C:\Program Files\SDCC\bin` first.
 ## Ghidra
 
 ```
-D:\Antigravity\ghidra_12.1.4_PUBLIC\support\analyzeHeadless.bat
+# current (12.2)
+D:\Program Files\OpenCode\ghidra-12.2\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat
+# previous baseline (12.1.4)
+D:\Program Files\OpenCode\ghidra\support\analyzeHeadless.bat
 ```
+
+The analysis scripts resolve the launcher through
+`04_analysis_scripts/ghidra_env.py`: set `GHIDRA_HOME` to the install directory
+to switch versions, and `GHIDRA_PROJECT_DIR` / `GHIDRA_PROJECT_NAME` to select a
+project. The 12.1.4 results are kept as the baseline; 12.2 is the current
+pipeline.
+
+**Keil8051 extension** (Apache-2.0, `github.com/eb4x/ghidra-plugin-keil8051`,
+v0.4.3, built unmodified against 12.2) is installed in
+`<ghidra>/Extensions/Ghidra/Keil8051` and in the user extensions directory. It
+adds `Keil8051VectorAnalyzer` (reset/interrupt seeding), `KeilSwitchTableAnalyzer`
+(`?C?CCASE`/`?C?ICASE`/`?C?LCASE` inline case tables), `KeilJumpTableAnalyzer`
+(`AJMP` tables bounded by `CJNE`) and `KeilSwitchOverrideAnalyzer` (decompiler
+overrides). Evidence and caveats: `05_evidence/2026-12-01_ghidra_12_2_keil8051.md`.
 
 Language for the 8051 images: `8051:BE:16:default`. REA cannot open raw 8051
 binaries — Ghidra does that job. `d51.py` (in `04_analysis_scripts/`) is the

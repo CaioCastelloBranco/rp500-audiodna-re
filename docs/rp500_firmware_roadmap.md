@@ -174,8 +174,8 @@ firmware flash, not the `0x5FD0` free run and not XRAM.
 ### S2b — The preset protocol (CLOSED — `rp500_preset_protocol.md`)
 
 The RP500 speaks the **gdigi/HMG protocol**: its MIDI dispatch table at bank 7
-`0x699E` carries **all 12** of gdigi's preset message IDs, with handlers at
-`0x6Axx` (machine-checked, `audit_claims.py` §12c).
+`0x698D` carries **all 12** of gdigi's preset message IDs, with handlers at
+`0x6Axx` (machine-checked; the table has 31 cases — `rp500_preset_dispatch.md`).
 
 **"Save preset" is one message** — `MOVE_PRESET` (`0x39`):
 
@@ -192,10 +192,10 @@ preset is pulled with `REQUEST_PRESET` (`0x2A`); everything is dumped with
 no Super7 packing, no XOR checksum, no new protocol class, and gdigi is already
 a working client.
 
-### S2c — Find the serial store (NEW, next)
+### S2c — Find the preset range (device and driver known)
 
-Follow the `MOVE_PRESET` user branch — bank 7 `0xABD2` → `LCALL 0B4B`
-(`R7 = 0x3B`) → target `0xD8AD` — through to the routine that emits `ERASE ` /
+Follow the true `MOVE_PRESET` path — bank 7 `0x39` → `0x8BCD` → `0xB8DA`
+(the `0xABD2` → `0xD8AD` path is message `0x3A`) — through to the routine that emits `ERASE ` /
 `FLERR `, and identify the device and its address layout.
 
 Gate: the physical store and its per-slot layout are known.
@@ -309,7 +309,7 @@ selects bank 15), and the DSP handshake is modelled in
 | Bad image | low | Bootloader fallback is reported by the uploader author; never tested destructively; every build stays a minimal delta from stock, and the stock image stays on disk |
 | Bank space / reachability | low | `0x5FD0` free run for stubs; proven all-`0xFF` (24 528 bytes). **Not persistent** — a firmware update overwrites it (S2) |
 | Atomicity failure (power loss mid-store) | low | The store is the device's, not ours; the host protocol must be idempotent and the device must own the commit |
-| **The user-bank store is never located** | medium | S2c: bounded static search (bank 7 `0xABD2` → `0xD8AD` → `ERASE `/`FLERR `). Not on the S3 critical path — the DSP gate is tested first |
+| **The exact preset range is not located** | medium | S2c: the device (2 MB SST29AL016) and driver (`0xA298`/`0xA34A`/`0xA3C2`) are known; the range/record size and indirect edge remain. Not on the S3 critical path — the DSP gate is tested first |
 | Bank/hook mistakes | low | Emulator unit tests before flashing |
 | **Single-analyst interpretation error** | ~3–5% | Mitigated: uCsim's independent disassembler agrees with ours; the emulator's behaviour matched the static prediction; the manuals are independent human sources; every changed claim has a discriminating test in `claims_ledger.md`. **Residual:** no second reviewer — a full prose re-read against the ledger and an independent re-derivation in Ghidra would close it |
 
@@ -361,8 +361,7 @@ committed in a state where the checks fail.
    Tube**; listen; restore stock. If it does not fire, the cab value is not at
    `0xF6AA` — trace the `0x2D`/DSP cab path next. If it fires but nothing
    changes, the DSP received the block but did not render it (G2 negative).
-2. **S2c serial store** (the product gate). Follow `MOVE_PRESET` user branch
-   bank 7 `0xABD2` → `0x0B4B` → `0xD8AD` to the `ERASE `/`FLERR ` routine;
+2. **S2c preset range** (the product gate). The device (2 MB SST29AL016) and SST driver are known; follow the true `MOVE_PRESET` path (bank 7 `0x39` -> `0x8BCD` -> `0xB8DA`) to the exact range/record size;
    identify the device and whether ten 2 KB records fit. Static; no hardware.
 
 **Only after both:** S4a (UI/table), S4b (transport into the store), S5

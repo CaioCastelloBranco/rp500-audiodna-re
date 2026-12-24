@@ -101,12 +101,12 @@ RP500, stage the 2048-byte record into XRAM, and select it for `USER 1..10`.
 | Piece | What | Size | Risk |
 |---|---|---|---|
 | **Receiver** | the RP500's own preset protocol: `RECEIVE_PRESET_PARAMETERS` (`0x2D`) to fill the edit buffer, `MOVE_PRESET` (`0x39`) to commit a slot | already in firmware | low — and **gdigi is a working client** |
-| **Storage** | the **device** keeps the slots; the host never writes the store. Medium not yet pinned (S2c) | n/a | medium |
+| **Storage** | the **device** keeps the slots; the medium is the 2 MB SST29AL016 (1 MB spare) with an in-application driver; the host never writes it | n/a | low |
 | **Staging** | copy the selected record into XRAM (the GSP does `XRAM 0x1483+` → `XRAM 0x2603+`) | ~30 B | low |
 | **DSP stream** | **new**: XRAM → `0xD070`, length-bounded, terminated with `0xF5`, status-polled at `0xD06E` — a port of the GSP's pull routine, one copy in the replicated prefix | ~80 B | **medium — the DSP must accept it** |
 | **UI** | cab table 28 → 38 entries, `USER 1..10` | table + menu branch | medium |
 
-**Storage location:** the RP500's firmware flash is exactly 1 MB and fully
+**Storage location:** the RP500's **update image** is exactly 1 MB and fully
 overwritten by an update, and the `0x5FD0` free run goes with it — so there is
 **no host-side store**, in flash or in XRAM. The slots are the device's; the
 medium is still being pinned (`rp500_storage.md`, `rp500_preset_protocol.md`).
@@ -146,9 +146,9 @@ image — it has to be **measured** (see §7).
 | Prefix identical in all 16 banks; same address = different code per bank | asserted by `verify_all.py`; bank 14 vs bank 15 at `0x80D2` disassemble differently | **HOLDS** |
 | GSP's XRAM path predates the user-cab feature | the oldest build (v11) already has the same 2 handlers (32 sites = 2 × 16 banks), with cells moved; C48/C63 are byte-identical to each other | **HOLDS** |
 | The `0x5FD0` free run is **not** persistent storage | the updater's all-`0xFF` skip applies only to segment 0; **all 548** empty blocks in segments 1–15 (including bank 1's `0xA030` free run) are written on every update | **HOLDS** |
-| The RP500 has **no MOVX-visible store** | 215 distinct written XDATA addresses, all in the DSP window / DSP command ports / 8051 scratch; **3** stray writes below `0xD000` | **HOLDS** |
-| "…therefore the presets are in the AudioDNA2" | — | **REVISED** — a bit-banged serial device is invisible to the XDATA map; see the next row |
-| The RP500 speaks the **gdigi/HMG preset protocol** | its MIDI dispatch table (bank 7 `0x699E`) carries **all 12** of gdigi's preset message IDs, with handlers at `0x6Axx` | **HOLDS** (machine-checked) |
+| The RP500's only NVM is **U26, a 2 MB SST29AL016** | 215 written XDATA addresses plus **3** low writes that are the SST command addresses (`0xAAAA`/`0x5555`); no serial EEPROM/SPI/battery RAM | **HOLDS (reinterpreted)** |
+| "…therefore the presets are in the AudioDNA2" | — | **REVISED twice** — the final answer is U26 SST29AL016 (2 MB), with an in-app SST driver; see `2026-12-01_rp500_flash.md` |
+| The RP500 speaks the **gdigi/HMG preset protocol** | its MIDI dispatch table (bank 7 `0x698D`) carries **all 12** of gdigi's preset message IDs, with handlers at `0x6Axx` | **HOLDS** (machine-checked) |
 | "Save preset" = **`MOVE_PRESET` (0x39)** | payload `<srcBank> <srcIndex> <dstBank> <dstIndex> <name>\0 <flags>`; gdigi stores edit buffer (`4`,0) → user (`1`,x) | **HOLDS** |
 | The platform has **several preset back-ends** | gdigi: `SYSTEM 0`, `USER 1`, `ARTIST 2`, `MEDIA_CARD 3`, `EDIT_BUFFER 4`, `FACTORY2 5`, `EXTERNAL 6`; the firmware branches on the bank in `MOVE_PRESET` | **HOLDS** |
 | The RP500's DSP can accept a user IR | **not tested** — the RP500 firmware never uses a variable-length path | **OPEN** |
@@ -159,11 +159,11 @@ image — it has to be **measured** (see §7).
 
 | # | Question |
 |---|---|
-| S2 | ~~**Where do user cabs live on the RP500?**~~ — **PARTLY CLOSED** (`06_deliverable/rp500_storage.md`): not in the firmware flash (1 MB, fully rewritten) and not in XRAM (no store). The **protocol** is closed (`rp500_preset_protocol.md`); the **physical store** is still open — the leading candidate is a serial (SPI/I²C) device, which the XDATA map cannot see. |
+| S2 | ~~**Where do user cabs live on the RP500?**~~ — **CLOSED on the device** (`06_deliverable/rp500_storage.md`): U26 is a **2 MB SST29AL016**; the 1 MB update map leaves 1 MB spare, and the app carries an SST driver. The protocol is closed (`rp500_preset_protocol.md`). Open: the exact preset range/record size and the indirect call edge. |
 | S2b | ~~Decode the bulk preset service~~ — **CLOSED** (`rp500_preset_protocol.md`): the RP500's dispatch table matches gdigi's IDs 12/12; `MOVE_PRESET` (0x39) framing recovered; banks mapped. |
-| S2c | **Find the serial store** — follow the `MOVE_PRESET` user branch (bank 7 `0xABD2` → `0x0B4B` → `0xD8AD`) to the routine that emits `ERASE `/`FLERR `, and identify the device and its layout. |
+| S2c | **Find the preset range** — the device (2 MB SST29AL016) and SST driver are known; follow the true `MOVE_PRESET` path (`0x39` -> `0x8BCD` -> `0xB8DA`) and the SST service pointers to the exact range/record size. |
 | S3 | **Can the RP500's AudioDNA2 take and render a user IR?** — the single gating question. Simulator first (patched stream routine: XRAM source, `0xF5` terminator, DSP handshake model), then a minimal hardware build that sends a 512-byte record and produces audible output. |
-| S4 | **Which code applies a cabinet, and where is the cab index?** — the port needs this selector (to fire an IR block for one cab). *Negative results so far (2026-11-11):* the prefix table at `0x18DC` is **not** a per-cabinet selector — its only caller does a 2×2-bit index and reaches 4 entries; and the cab pointer table at `0x478E` has **no direct code reference** in bank 4 (zero `MOV DPTR,#47xx`), so its access path is indirect. Bank 4's string pool starts at `0x2C80` and is read by a prefix helper at `0x0569`. *New handles (software audit):* the cab parameter is `CabType_1 = 2560` (`0x0A00`), value `608` for cab 24; the RP500's 28-entry ID table and C63's 38-entry table are the same list plus 10 user IDs; the 113-byte DSP tables are **identical** in both banks, so they do not encode the cab; the `0x2D` parameter handler is at bank 7 `0x8BCD` and its value path (via `0xB8DA`) is the next trace. |
+| S4 | **Which code applies a cabinet, and where is the cab index?** — the port needs this selector (to fire an IR block for one cab). *Negative results so far (2026-11-11):* the prefix table at `0x18DC` is **not** a per-cabinet selector — its only caller does a 2×2-bit index and reaches 4 entries; and the cab pointer table at `0x478E` has **no direct code reference** in bank 4 (zero `MOV DPTR,#47xx`), so its access path is indirect. Bank 4's string pool starts at `0x2C80` and is read by a prefix helper at `0x0569`. *New handles (software audit):* the cab parameter is `CabType_1 = 2560` (`0x0A00`), value `608` for cab 24; the RP500's 28-entry ID table and C63's 38-entry table are the same list plus 10 user IDs; the 113-byte DSP tables are **identical** in both banks, so they do not encode the cab; the `0x2D` parameter handler is at bank 7 `0xB80C`; `MOVE_PRESET` (`0x39`) is `0x8BCD` and its value path (via `0xB8DA`) is the next trace. |
 
 ---
 
@@ -183,18 +183,26 @@ new work or infrastructure.
 | 6 | **23 host/DSP addresses are common to all three images**, not "148 vs 151/154 registers" (that count included code pointers) | `claims_ledger.md` C6 |
 | 7 | **The GSP's user IR is staged in XRAM** (`0x1483+` → `0x2603+`, count `0x14C3`) with a `0xF5` terminator | `claims_ledger.md` C7 |
 | 8 | **The port is not a source swap** — it must **add** a terminated XRAM stream | §3, §4; report §13.10 |
-| 9 | **The RP500 speaks the gdigi/HMG preset protocol** — 12/12 message IDs in its dispatch table (bank 7 `0x699E`); `MOVE_PRESET` (`0x39`) framing recovered | `rp500_preset_protocol.md` |
-| 10 | **There is no host-side preset store** — flash is 1 MB and fully rewritten, no XRAM store; the device owns the slots | `rp500_storage.md` |
+| 9 | **The RP500 speaks the gdigi/HMG preset protocol** — 12/12 message IDs in its dispatch table (bank 7 `0x698D`); `MOVE_PRESET` (`0x39`) framing recovered | `rp500_preset_protocol.md` |
+| 10 | **The non-volatile store is a 2 MB SST29AL016** — the 1 MB update map leaves 1 MB spare, and the app carries a full SST erase/program/read driver (banks 14/15); 10 × 2 KB IRs fit in one 64 KB sector | `2026-12-01_rp500_flash.md` |
 | 11 | **The RP1000 runs the same stream routine** but re-based on its own scratch cell (`0xFFAA` vs `0xFF24`) — cross-reference structurally only | §2 finding 8; report §14.1 |
 | 12 | **New tooling**: the DSP stream capture (`rp500_ucsim_stream.py`), the XDATA memory map (`rp500_memmap.py`), the claims proof (`prove_claims.py`) and a second audit (`audit_claims.py`) | `04_analysis_scripts/` |
 | 13 | **Version control + a version store inside the folder** | `00_master/AUDIT_GUIDE.md` |
 | 14 | **Two clone defects found and fixed**: EOL conversion in a fresh clone, and `ghidra_proj/` missing from the bundle | `00_master/AUDIT_GUIDE.md` "invariant" |
+| 15 | **The far-call surface is 16 dispatcher families, not one trampoline** — 508 thunks per bank (8,128 total), 502 target offsets; 95 run in bank 15 via `0x0399` | `rp500_far_call_api.md`; `far_call_targets.py` |
+| 16 | **The bank-15 DSP-access table had stale-DPTR artefacts** — `9D44` reads `D05A` only (no `D05B`); `B8E8`'s `E800` is a read, so 7 command-port writers, not 8 | `2026-12-01_dsp_api_reconciliation.md` |
+| 17 | **The RP500 DSP initialisation is fixed and start-up only** — one 113-byte register image and one 24-byte descriptor; no per-cab descriptor. `CAB_TYPE` is parameter index **25** | `rp500_dsp_driver.md` §4.1; `agent_desc_report.md` |
+| 18 | **The GSP `0x1483` block pump is indexed** (64-byte ring, `0x14C5 & 0x3F`) and predates user cabs; the `0x1480+5·R3` table is code space | `2026-12-01_gsp_block_pump.md` |
+| 19 | **RP500 vs GSP parameter names: 86 shared / 17 RP500-only / 90 GSP-only**; `CAB_TYPE` is the only cab parameter (index 25 vs 22) | `2026-12-01_param_diff.md` |
+| 20 | **The GSP's `0x7A`/`0x73` receiver exists** — a C51 switch table at bank 3 `0xEC05`; `0x7A → 0xF859` (address32 write), `0x73 → 0x07E5 → bank 0 0xDD2C → 0xDE60 → bank 10 0x9D8D` (commit/store). The old "no receiver" negative was a search artefact. | `2026-12-01_gsp_receiver.md` |
+| 21 | **The existing uCsim “DSP” is an unconditional ACK generator** — the 118,650-byte capture proves only that the host has no length cap; the gate remains open. **DSPGATE-1** (two immediate bytes + a bank-15 table, with a verified null build) is the proposed test; a DSP that stops at 24 is survivable. | `agent_dspgate_report.md`, `agent_dspgate_patch.md` |
 
-Two claims were **withdrawn twice** and are recorded as such rather than
-quietly corrected: the storage location ("inside the AudioDNA2" → "an external
-serial store, not yet located") and the port mechanism ("source swap" →
-"add a stream"). Both trails are in `rp500_storage.md` §4 and
-`rp500_preset_protocol.md` §5.
+Two claims were **withdrawn more than once** and are recorded as such
+rather than quietly corrected: the storage location ("inside the
+AudioDNA2" → "an external serial store" → **U26 SST29AL016, 2 MB, 1 MB
+spare**) and the port mechanism ("source swap" → "add a stream").
+The final storage answer is in `rp500_storage.md` and
+`2026-12-01_rp500_flash.md`.
 
 ---
 
@@ -229,7 +237,7 @@ against **firmware flash**. Same opcode, different address space/mode.
 
 **Corrections.** (a) The two 113-byte "per-cabinet" DSP tables are
 **byte-identical**, as are the two 24-byte descriptors — they do not encode
-the cab. (b) The `0x2D` handler at bank 7 `0x8BCD` reads a **4-byte header**
+the cab. (b) `MOVE_PRESET` (`0x39`) at bank 7 `0x8BCD` reads a **4-byte header**
 and dispatches on a type byte; the archive's one-line wire summary is
 incomplete for the device side. (c) The earlier "no factory IRs" scan used
 16-bit taps; re-run at the loader's 32-bit width it still finds **0**

@@ -1,0 +1,16 @@
+role	bank	address	module_offset	entry_bytes	statically_referenced	note
+SST sector erase (bank14 copy)	14	0x8A6A	+0x000	ef 44 40 ff ae 90 75 86	no	P1=0x40|bank; D01F=0xBF; 8F=1; AA@AAAA 55@5555 80@AAAA AA 55 30@SA
+SST sector erase (bank15 copy)	15	0xA298	+0x000	ef 44 40 ff ae 90 75 86	no	byte-identical to 14:0x8A6A
+SST word program (bank14 copy)	14	0x8B1C	+0x0B2	ef 44 40 ff ae 90 90 d0	no	AA@AAAA 55@5555 A0@AAAA data@addr; source XRAM if R3=1 else IRAM
+SST word program (bank15 copy)	15	0xA34A	+0x0B2	ef 44 40 ff ae 90 90 d0	no	byte-identical to 14:0x8B1C
+SST read / copy-out (bank14)	14	0x8B94	+0x12A	ef 44 40 ff ae 90 90 d0	no	MOVC, or MOVX with D01E.2 for F000-FFFF
+SST read / copy-out (bank15)	15	0xA3C2	+0x12A	ef 44 40 ff ae 90 90 d0	no	byte-identical to 14:0x8B94
+update-mode entry (msg 0x71)	7	0xE69E		15 38 a8 38 76 10 d2 8c	yes	disables interrupts, LCALL 22FB bootstrap
+preset dispatch table	7	0x699E		11 6a 7b 18 6a 80 19 6a	yes	25 x (id,0x6A,handler) entries
+MOVE_PRESET handler (msg 0x39)	7	0xABD2		e5 38 24 f6 f5 38 12 0a	yes	far-call 0x0B4B -> 15:0xD8AD; 0x0B51 -> 15:0xA895
+far-call thunk to 0xD8AD	7	0x0B4B		90 d8 ad 02 03 99 90 a8	yes	MOV DPTR,#D8AD ; LJMP 0x0399
+far-call thunk to 0xA895	7	0x0B51		90 a8 95 02 03 99 90 ea	yes	MOV DPTR,#A895 ; LJMP 0x0399
+service/MIDI notify	15	0xD8AD		15 38 a8 38 a6 07 12 b8	yes	B8C6/B8E3/B8E8 -> 0xE800 ring; clears 0x31:0x32+0x34/0x35
+MIDI byte sink	15	0xA895		15 38 a8 38 a6 05 15 38	yes	7-bit packer, 0xF1A3 counter
+bulk-dump start (msg 0x18)	7	0xB4BB		15 38 15 38 90 fb 79 e0	yes	XRAM FBF8/FBF2/FBF1; LCALL 0x0ABB, 0xE9E3
+bulk-receive start (msg 0x19)	7	0xE243		15 38 a8 38 76 fe 90 fb	yes	LCALL 0xA474/0xDE62/0xDA55/0x0D31/0x0B63
